@@ -1120,6 +1120,7 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Provjera znanja</div>
+    <a class="nav-link" href="#simulacija-ispita">★ Simulacija ispita</a>
     <a class="nav-link" href="#kviz-meteorologija">Kviz: Meteorologija</a>
     <a class="nav-link" href="#kviz-navigacija">Kviz: Navigacija</a>
     <a class="nav-link" href="#kviz-colregs">Kviz: Pravila plovidbe</a>
@@ -3634,6 +3635,18 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
   </div>
 </div>
 
+<!-- ═══════════════════════════════════════════ -->
+<!-- SIMULACIJA ISPITA -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="chapter" id="simulacija-ispita">
+  <div class="chapter-header">
+    <div class="chapter-num">★</div>
+    <h2>Simulacija ispita</h2>
+  </div>
+  <p>Miješana pitanja iz svih poglavlja s tajmerom — kao pravi ispit. Točni odgovori se prikazuju tek na kraju, uz rezultat po područjima i pregled grešaka.</p>
+  <div id="exam-app"></div>
+</div>
+
 </main>
 
 <!-- Back to top -->
@@ -4191,6 +4204,171 @@ document.querySelectorAll('.knot-stepper').forEach(stepper => {
   r.style.cssText = 'font-size:.8rem;color:var(--gray);background:none;border:none;cursor:pointer;padding:0';
   r.onclick = () => { if (confirm('Obrisati sav spremljeni napredak?')) { localStorage.removeItem(STORE_KEY); location.reload(); } };
   wrap.appendChild(r); sb.appendChild(wrap);
+})();
+
+// ── SIMULACIJA ISPITA ──
+(function(){
+  const app = document.getElementById('exam-app');
+  if (!app) return;
+  const PASS_PCT = 80, SEC_PER_Q = 60;
+  const CH = { 'kviz-meteorologija':'Meteorologija','kviz-navigacija':'Navigacija','kviz-colregs':'Pravila plovidbe','kviz-radio':'Radiotelefonija','kviz-mornarski':'Mornarski radovi','kviz-motoristika':'Motoristika' };
+  const S_PRIMARY = 'padding:.55rem 1.1rem;border:none;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:600;cursor:pointer';
+  const S_GHOST = 'padding:.55rem 1.1rem;border:1px solid var(--gray);border-radius:9px;background:transparent;color:var(--gray-light);cursor:pointer;font-weight:600';
+  let st = null;
+
+  function fmt(s){ s = Math.max(0, s|0); const m = Math.floor(s/60), ss = s%60; return m + ':' + (ss<10?'0':'') + ss; }
+
+  function harvest(){
+    const pool = [];
+    document.querySelectorAll('.quiz').forEach(quiz => {
+      const chapter = CH[quiz.id] || quiz.id;
+      quiz.querySelectorAll('.quiz-q').forEach(q => {
+        const ci = parseInt(q.dataset.correct);
+        const opts = [...q.querySelectorAll('.quiz-option')];
+        const correctBtn = opts.find(o => parseInt(o.dataset.idx) === ci);
+        const p = q.querySelector('p');
+        const expl = q.querySelector('.quiz-explanation');
+        pool.push({
+          chapter,
+          text: p ? p.textContent.replace(/^\s*\d+[\.\)]\s*/, '').trim() : '',
+          options: opts.map(o => o.textContent.trim()),
+          correctText: correctBtn ? correctBtn.textContent.trim() : '',
+          explanation: expl ? expl.textContent.trim() : ''
+        });
+      });
+    });
+    return pool;
+  }
+
+  function renderStart(){
+    if (st && st.timer) clearInterval(st.timer);
+    st = null;
+    const pool = harvest();
+    const total = pool.length;
+    const last = progress.exam;
+    app.innerHTML =
+      '<div class="card" style="text-align:center">' +
+        '<div class="card-title">Probni ispit</div>' +
+        '<p>Pitanja u bazi: <strong>' + total + '</strong>. Odaberi broj pitanja:</p>' +
+        '<div id="exam-counts" style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0"></div>' +
+        (last ? '<p style="font-size:.85rem;color:var(--gray)">Zadnji ispit: <strong style="color:' + (last.passed?'var(--green)':'var(--red)') + '">' + last.pct + '% — ' + (last.passed?'Položio ✓':'Pao ✗') + '</strong></p>' : '') +
+        '<p style="font-size:.8rem;color:var(--gray)">Prag prolaza: ' + PASS_PCT + '% · Vrijeme: 1 min po pitanju</p>' +
+      '</div>';
+    const counts = [10, 20, total].filter((v,i,a) => v > 0 && v <= total && a.indexOf(v) === i);
+    const cd = app.querySelector('#exam-counts');
+    counts.forEach(n => {
+      const b = document.createElement('button');
+      b.textContent = (n === total ? 'Sve (' + n + ')' : n + ' pitanja');
+      b.style.cssText = S_PRIMARY;
+      b.onclick = () => start(shuffleArray(pool.slice()).slice(0, n));
+      cd.appendChild(b);
+    });
+  }
+
+  function start(qs){
+    if (st && st.timer) clearInterval(st.timer);
+    st = {
+      questions: qs.map(q => ({ chapter:q.chapter, text:q.text, options: shuffleArray(q.options.slice()), correctText:q.correctText, explanation:q.explanation, answer:null })),
+      idx: 0, timeLeft: qs.length * SEC_PER_Q, finished: false, timer: null
+    };
+    st.timer = setInterval(tick, 1000);
+    renderQuestion();
+  }
+
+  function tick(){
+    if (!st) return;
+    st.timeLeft--;
+    const t = document.getElementById('exam-timer');
+    if (t){ t.textContent = fmt(st.timeLeft); if (st.timeLeft <= 60) t.style.color = 'var(--red)'; }
+    if (st.timeLeft <= 0) finish();
+  }
+
+  function renderQuestion(){
+    const q = st.questions[st.idx], n = st.questions.length;
+    const answered = st.questions.filter(x => x.answer !== null).length;
+    app.innerHTML =
+      '<div class="card">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.5rem">' +
+          '<span style="font-weight:600">Pitanje ' + (st.idx+1) + ' / ' + n + '</span>' +
+          '<span style="font-size:.8rem;color:var(--gray)">' + q.chapter + '</span>' +
+          '<span id="exam-timer" style="font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums">' + fmt(st.timeLeft) + '</span>' +
+        '</div>' +
+        '<div style="height:5px;background:rgba(255,255,255,.08);border-radius:3px;margin-bottom:1rem"><div style="height:100%;width:' + Math.round(st.idx/n*100) + '%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:3px"></div></div>' +
+        '<p style="font-weight:600;margin-bottom:1rem">' + q.text + '</p>' +
+        '<div id="exam-options"></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:1rem;flex-wrap:wrap">' +
+          '<button id="exam-prev" style="' + S_GHOST + '">← Prethodno</button>' +
+          '<span style="font-size:.8rem;color:var(--gray)">Odgovoreno: ' + answered + '/' + n + '</span>' +
+          '<button id="exam-next" style="' + S_PRIMARY + '"></button>' +
+        '</div>' +
+        '<div style="text-align:center;margin-top:.9rem"><button id="exam-submit" style="background:none;border:none;color:var(--gray);text-decoration:underline;cursor:pointer;font-size:.85rem">Predaj ispit odmah</button></div>' +
+      '</div>';
+    const od = app.querySelector('#exam-options');
+    q.options.forEach(txt => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option';
+      b.textContent = txt;
+      if (q.answer === txt){ b.style.borderColor = 'var(--blue-light)'; b.style.background = 'rgba(37,99,235,.28)'; }
+      b.onclick = () => { q.answer = txt; renderQuestion(); };
+      od.appendChild(b);
+    });
+    const prev = app.querySelector('#exam-prev');
+    prev.disabled = st.idx === 0;
+    if (prev.disabled) prev.style.opacity = '.4';
+    prev.onclick = () => { if (st.idx > 0){ st.idx--; renderQuestion(); } };
+    const next = app.querySelector('#exam-next');
+    if (st.idx === n-1){ next.textContent = 'Završi ✓'; next.onclick = finish; }
+    else { next.textContent = 'Sljedeće →'; next.onclick = () => { st.idx++; renderQuestion(); }; }
+    app.querySelector('#exam-submit').onclick = finish;
+  }
+
+  function finish(){
+    if (!st || st.finished) return;
+    st.finished = true;
+    clearInterval(st.timer);
+    let correct = 0; const byCh = {}; const wrong = [];
+    st.questions.forEach(q => {
+      byCh[q.chapter] = byCh[q.chapter] || { c:0, t:0 };
+      byCh[q.chapter].t++;
+      if (q.answer === q.correctText){ correct++; byCh[q.chapter].c++; }
+      else wrong.push(q);
+    });
+    const total = st.questions.length, pct = Math.round(correct/total*100), passed = pct >= PASS_PCT;
+    progress.exam = { pct, passed }; saveProgress();
+    renderResults(correct, total, pct, passed, byCh, wrong);
+  }
+
+  function renderResults(correct, total, pct, passed, byCh, wrong){
+    const rows = Object.keys(byCh).map(ch => {
+      const d = byCh[ch], p = Math.round(d.c/d.t*100);
+      return '<tr><td>' + ch + '</td><td>' + d.c + '/' + d.t + '</td><td style="color:' + (p>=PASS_PCT?'var(--green)':'var(--red)') + ';font-weight:600">' + p + '%</td></tr>';
+    }).join('');
+    const wrongHtml = wrong.length ? wrong.map(q =>
+      '<div class="card" style="border-left:3px solid var(--red)">' +
+        '<p style="font-weight:600">' + q.text + '</p>' +
+        '<p style="font-size:.9rem">Tvoj odgovor: <span style="color:var(--red)">' + (q.answer || '(bez odgovora)') + '</span></p>' +
+        '<p style="font-size:.9rem">Točno: <span style="color:var(--green)">' + q.correctText + '</span></p>' +
+        (q.explanation ? '<p style="font-size:.85rem;color:var(--gray);margin-top:.3rem">' + q.explanation + '</p>' : '') +
+      '</div>'
+    ).join('') : '<p style="color:var(--green);text-align:center;font-weight:600">Sve točno! 🎉</p>';
+    app.innerHTML =
+      '<div class="card" style="text-align:center;border:2px solid ' + (passed?'var(--green)':'var(--red)') + '">' +
+        '<div style="font-size:2.5rem">' + (passed?'✅':'❌') + '</div>' +
+        '<div class="card-title" style="color:' + (passed?'var(--green)':'var(--red)') + '">' + (passed?'POLOŽIO':'PAO') + ' — ' + pct + '%</div>' +
+        '<p>Točno ' + correct + ' od ' + total + ' (prag ' + PASS_PCT + '%)</p>' +
+      '</div>' +
+      '<div class="card"><div class="card-title">Rezultat po područjima</div><table><thead><tr><th>Područje</th><th>Točno</th><th>%</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<h4 style="margin-top:1.5rem">Pregled grešaka (' + wrong.length + ')</h4>' +
+      wrongHtml +
+      '<div style="text-align:center;margin-top:1.5rem;display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">' +
+        (wrong.length ? '<button id="exam-retry" style="' + S_PRIMARY + '">↻ Ponovi netočne (' + wrong.length + ')</button>' : '') +
+        '<button id="exam-new" style="' + S_GHOST + '">Novi ispit</button>' +
+      '</div>';
+    if (wrong.length) app.querySelector('#exam-retry').onclick = () => start(wrong);
+    app.querySelector('#exam-new').onclick = renderStart;
+  }
+
+  renderStart();
 })();
 </script>
 </body>
