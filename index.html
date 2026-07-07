@@ -1256,35 +1256,58 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
       Beaufort skala i Peterson skala stanja mora su obavezne na ispitu.
     </div>
 
+    <h4>Jačina vjetra — Beaufortova skala (Bo)</h4>
     <table>
       <thead>
         <tr>
           <th>Bo</th>
-          <th>čv</th>
+          <th>čv (kn)</th>
           <th>m/s</th>
           <th>km/h</th>
           <th>Naziv vjetra</th>
-          <th>Peterson</th>
+          <th>Pritisak (kg/m²)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>&lt;1</td><td>0–0,2</td><td>&lt;1</td><td>Tišina</td><td>—</td></tr>
+        <tr><td>1</td><td>1–3</td><td>0,3–1,5</td><td>1–5</td><td>Lahor</td><td>0,2</td></tr>
+        <tr><td>2</td><td>4–6</td><td>1,6–3,3</td><td>6–11</td><td>Povjetarac</td><td>0,8</td></tr>
+        <tr><td>3</td><td>7–10</td><td>3,4–5,4</td><td>12–19</td><td>Slab vjetar</td><td>2</td></tr>
+        <tr><td>4</td><td>11–16</td><td>5,5–7,9</td><td>20–28</td><td>Umjereni vjetar</td><td>4</td></tr>
+        <tr><td>5</td><td>17–21</td><td>8,0–10,7</td><td>29–38</td><td>Svjež vjetar</td><td>7</td></tr>
+        <tr><td>6</td><td>22–27</td><td>10,8–13,8</td><td>39–49</td><td>Umjereno jak vjetar</td><td>11</td></tr>
+        <tr><td>7</td><td>28–33</td><td>13,9–17,1</td><td>50–61</td><td>Jak vjetar</td><td>17</td></tr>
+        <tr><td>8</td><td>34–40</td><td>17,2–20,7</td><td>62–74</td><td>Vrlo jak vjetar</td><td>25</td></tr>
+        <tr><td>9</td><td>41–47</td><td>20,8–24,4</td><td>75–88</td><td>Olujan vjetar</td><td>34</td></tr>
+        <tr><td>10</td><td>48–55</td><td>24,5–28,4</td><td>89–102</td><td>Jaka oluja</td><td>47</td></tr>
+        <tr><td>11</td><td>56–63</td><td>28,5–32,6</td><td>103–117</td><td>Žestoka oluja</td><td>63</td></tr>
+        <tr><td>12</td><td>≥64</td><td>≥32,7</td><td>≥118</td><td>Orkan</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <h4 style="margin-top:1.5rem">Stanje mora — Petersonova skala</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Stupanj</th>
           <th>Stanje mora</th>
           <th>Visina vala (m)</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td>0</td><td></td><td>0,2</td><td></td><td>Tišina</td><td>0</td><td>Mirno (glatko)</td><td>0,0</td></tr>
-        <tr><td>1</td><td></td><td>0,8</td><td></td><td>Lahor</td><td>1</td><td>Naborano more</td><td>0,1</td></tr>
-        <tr><td>2</td><td>5</td><td>2</td><td>10</td><td>Povjetarac</td><td>2</td><td>Malo valovito more</td><td>0,2</td></tr>
-        <tr><td>3</td><td></td><td>4</td><td>20</td><td>Slab vjetar</td><td>3</td><td>Umjereno valovito</td><td>0,6</td></tr>
-        <tr><td>4</td><td>8</td><td>7</td><td>30</td><td>Umjereni vjetar</td><td>4</td><td>Valovito more</td><td>1,0</td></tr>
-        <tr><td>5</td><td>10</td><td>7</td><td>30</td><td>Svjež vjetar</td><td>5</td><td>Jače valovito more</td><td>2,0</td></tr>
-        <tr><td>6</td><td>15</td><td>11</td><td>40</td><td>Umjereno jak vjetar</td><td>6</td><td>Uzburkano more</td><td>3,0</td></tr>
-        <tr><td>7</td><td>20</td><td>17</td><td>50</td><td>Jak vjetar</td><td>7</td><td>Teško more</td><td>4,0</td></tr>
-        <tr><td>8</td><td>25</td><td>25</td><td>70</td><td>Vrlo jak vjetar</td><td>8</td><td>Vrlo teško more</td><td>5,5</td></tr>
-        <tr><td>9</td><td>30</td><td>34</td><td>80</td><td>Olujan vjetar</td><td>9</td><td></td><td>7,0</td></tr>
-        <tr><td>10</td><td>50</td><td>47</td><td>90</td><td>Jaka oluja</td><td></td><td></td><td>9,0</td></tr>
-        <tr><td>11</td><td>60</td><td>63</td><td>110</td><td>Žestoka oluja</td><td></td><td>Abnormalno teško more</td><td>11,5</td></tr>
-        <tr><td>12</td><td></td><td></td><td></td><td>Orkan</td><td></td><td></td><td>14,0</td></tr>
+        <tr><td>0</td><td>Mirno (glatko)</td><td>0,0</td></tr>
+        <tr><td>1</td><td>Naborano more</td><td>0,1</td></tr>
+        <tr><td>2</td><td>Malo valovito more</td><td>0,2</td></tr>
+        <tr><td>3</td><td>Umjereno valovito</td><td>0,6</td></tr>
+        <tr><td>4</td><td>Valovito more</td><td>1,0</td></tr>
+        <tr><td>5</td><td>Jače valovito more</td><td>2,0</td></tr>
+        <tr><td>6</td><td>Uzburkano more</td><td>3,0</td></tr>
+        <tr><td>7</td><td>Teško more</td><td>4,0</td></tr>
+        <tr><td>8</td><td>Vrlo teško more</td><td>5,5–9,0</td></tr>
+        <tr><td>9</td><td>Abnormalno teško more</td><td>11,5–14,0</td></tr>
       </tbody>
     </table>
+    <p style="margin-top:.6rem;font-size:.85rem;color:var(--gray)">Napomena: Beaufortova (0–12) i Petersonova (0–9) skala su <strong>dvije neovisne skale</strong> — nisu poravnate 1:1. Stupac „pritisak" je iz priručnika (sila vjetra u kg/m²).</p>
   </div>
 
   <div class="section" id="biljeske-meteo">
@@ -3617,6 +3640,26 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
 <button class="back-top" id="backTop" aria-label="Na vrh">↑</button>
 
 <script>
+// ── PROGRESS (localStorage) ──
+const STORE_KEY = 'vb-progress-v1';
+function loadProgress(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
+function saveProgress(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch(e){} }
+const progress = loadProgress();
+progress.quizzes = progress.quizzes || {};
+let _saveTimer = null;
+function saveProgressSoon(){ clearTimeout(_saveTimer); _saveTimer = setTimeout(saveProgress, 1200); }
+function markNavDone(quizId){
+  const link = document.querySelector('.nav-link[href="#' + quizId + '"]');
+  if (link && !link.querySelector('.nav-done')){
+    const s = document.createElement('span');
+    s.className = 'nav-done';
+    s.textContent = ' ✓';
+    s.style.cssText = 'color:var(--green);font-weight:700';
+    link.appendChild(s);
+  }
+}
+Object.keys(progress.quizzes).forEach(markNavDone);
+
 // ── PROGRESS BAR ──
 const progressFill = document.getElementById('progressFill');
 window.addEventListener('scroll', () => {
@@ -3660,6 +3703,7 @@ const observer = new IntersectionObserver((entries) => {
       navLinks.forEach(l => l.classList.remove('active'));
       const link = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
       if (link) link.classList.add('active');
+      if (entry.target.id) { progress.lastSection = entry.target.id; saveProgressSoon(); }
     }
   });
 }, { threshold: 0.2 });
@@ -3676,12 +3720,43 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// ── QUIZ ENGINE ──
-document.querySelectorAll('.quiz').forEach(quiz => {
-  const questions = quiz.querySelectorAll('.quiz-q');
-  let answered = 0, correct = 0;
+// ── QUIZ ENGINE (nasumičan redoslijed + opcije, pamćenje, ponovi netočne) ──
+function resetQuizQuestion(q){
+  q.style.display = '';
+  q.querySelectorAll('.quiz-option').forEach(o => { o.disabled = false; o.classList.remove('correct','wrong'); });
+  const e = q.querySelector('.quiz-explanation'); if (e) e.style.display = 'none';
+}
 
-  questions.forEach(q => {
+function prepQuestions(questions){
+  questions.forEach((q, i) => {
+    const p = q.querySelector('p');
+    if (p) p.textContent = (i + 1) + '. ' + p.textContent.replace(/^\s*\d+[\.\)]\s*/, '');
+    const expl = q.querySelector('.quiz-explanation');
+    shuffleArray([...q.querySelectorAll('.quiz-option')]).forEach(o => q.insertBefore(o, expl));
+  });
+}
+
+function retryBtn(label, onClick){
+  const btn = document.createElement('button');
+  btn.textContent = label;
+  btn.style.cssText = 'margin-top:.75rem;padding:.5rem 1rem;border:1px solid var(--blue);background:transparent;color:var(--blue-light);border-radius:8px;cursor:pointer;font-weight:600';
+  btn.onclick = onClick;
+  return btn;
+}
+
+function startQuizRun(quiz, quizId, activeQuestions, allQuestions, scoreEl){
+  let answered = 0, correct = 0;
+  const wrong = [];
+
+  allQuestions.forEach(q => { q.style.display = activeQuestions.indexOf(q) !== -1 ? '' : 'none'; });
+  activeQuestions.forEach(resetQuizQuestion);
+  prepQuestions(activeQuestions);
+  scoreEl.style.display = 'none';
+  scoreEl.innerHTML = '';
+
+  activeQuestions.forEach(q => {
+    // clone options to strip any previous listeners
+    q.querySelectorAll('.quiz-option').forEach(opt => opt.parentNode.replaceChild(opt.cloneNode(true), opt));
     const correctIdx = parseInt(q.dataset.correct);
     q.querySelectorAll('.quiz-option').forEach(opt => {
       opt.addEventListener('click', () => {
@@ -3690,21 +3765,46 @@ document.querySelectorAll('.quiz').forEach(quiz => {
           o.disabled = true;
           if (parseInt(o.dataset.idx) === correctIdx) o.classList.add('correct');
         });
-        if (parseInt(opt.dataset.idx) !== correctIdx) opt.classList.add('wrong');
-        else correct++;
+        if (parseInt(opt.dataset.idx) === correctIdx) correct++;
+        else { opt.classList.add('wrong'); wrong.push(q); }
         answered++;
-        q.querySelector('.quiz-explanation').style.display = 'block';
-        if (answered === questions.length) {
-          const score = quiz.querySelector('.quiz-score');
-          const pct = Math.round((correct / answered) * 100);
-          score.textContent = `Rezultat: ${correct}/${answered} (${pct}%)`;
-          score.style.display = 'block';
-          score.style.background = pct >= 80 ? 'rgba(34,197,94,.15)' : pct >= 50 ? 'rgba(245,158,11,.15)' : 'rgba(239,68,68,.15)';
-          score.style.color = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
-        }
+        const expl = q.querySelector('.quiz-explanation'); if (expl) expl.style.display = 'block';
+        if (answered === activeQuestions.length) finish();
       });
     });
   });
+
+  function finish(){
+    const total = activeQuestions.length;
+    const pct = Math.round((correct / total) * 100);
+    scoreEl.textContent = `Rezultat: ${correct}/${total} (${pct}%)`;
+    scoreEl.style.display = 'block';
+    scoreEl.style.background = pct >= 80 ? 'rgba(34,197,94,.15)' : pct >= 50 ? 'rgba(245,158,11,.15)' : 'rgba(239,68,68,.15)';
+    scoreEl.style.color = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--gold)' : 'var(--red)';
+
+    if (total === allQuestions.length) {
+      progress.quizzes[quizId] = { correct, total, pct };
+      saveProgress();
+      markNavDone(quizId);
+    }
+
+    scoreEl.appendChild(document.createElement('br'));
+    if (wrong.length > 0) {
+      scoreEl.appendChild(retryBtn(`↻ Ponovi netočne (${wrong.length})`,
+        () => startQuizRun(quiz, quizId, wrong.slice(), allQuestions, scoreEl)));
+    } else {
+      scoreEl.appendChild(retryBtn('↻ Ponovi kviz',
+        () => startQuizRun(quiz, quizId, allQuestions.slice(), allQuestions, scoreEl)));
+    }
+  }
+}
+
+document.querySelectorAll('.quiz').forEach(quiz => {
+  const quizId = quiz.id;
+  const scoreEl = quiz.querySelector('.quiz-score');
+  const allQuestions = [...quiz.querySelectorAll('.quiz-q')];
+  shuffleArray(allQuestions).forEach(q => quiz.insertBefore(q, scoreEl)); // shuffle question order
+  startQuizRun(quiz, quizId, allQuestions.slice(), allQuestions, scoreEl);
 });
 
 // ── BACK TO TOP ──
@@ -4053,6 +4153,45 @@ document.querySelectorAll('.knot-stepper').forEach(stepper => {
   nextBtn.addEventListener('click', () => { if (current < steps.length - 1) showStep(current + 1); });
   showStep(0);
 });
+
+// ── RESUME BANNER (nastavi gdje si stao) ──
+(function(){
+  const last = progress.lastSection;
+  if (!last || last === 'meteorologija') return;
+  const target = document.getElementById(last);
+  if (!target) return;
+  const link = document.querySelector('.nav-link[href="#' + last + '"]');
+  const heading = target.querySelector('h2, h3');
+  const label = (link ? link.textContent : (heading ? heading.textContent : last)).replace('✓','').trim();
+
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:200;background:var(--navy-card);border:1px solid var(--blue);border-radius:12px;padding:.6rem 1rem;box-shadow:0 8px 24px rgba(0,0,0,.4);display:flex;gap:.75rem;align-items:center;max-width:92vw';
+  bar.innerHTML = '<span style="font-size:.9rem;color:var(--gray-light)">Nastavi gdje si stao: <strong style="color:var(--white)">' + label + '</strong></span>';
+  const go = document.createElement('button');
+  go.textContent = 'Idi →';
+  go.style.cssText = 'padding:.35rem .8rem;border:none;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:600;cursor:pointer;white-space:nowrap';
+  go.onclick = () => { target.scrollIntoView({behavior:'smooth', block:'start'}); bar.remove(); };
+  const x = document.createElement('button');
+  x.textContent = '✕';
+  x.style.cssText = 'padding:.35rem .5rem;border:none;border-radius:8px;background:transparent;color:var(--gray);cursor:pointer;font-size:1rem';
+  x.onclick = () => bar.remove();
+  bar.appendChild(go); bar.appendChild(x);
+  document.body.appendChild(bar);
+  setTimeout(() => { bar.style.transition = 'opacity .5s'; bar.style.opacity = '0'; setTimeout(() => bar.remove(), 600); }, 9000);
+})();
+
+// ── RESET PROGRESS (sidebar) ──
+(function(){
+  const sb = document.getElementById('sidebar');
+  if (!sb) return;
+  const wrap = document.createElement('div');
+  wrap.style.cssText = 'padding:1rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);margin-top:.5rem';
+  const r = document.createElement('button');
+  r.textContent = '↺ Resetiraj napredak';
+  r.style.cssText = 'font-size:.8rem;color:var(--gray);background:none;border:none;cursor:pointer;padding:0';
+  r.onclick = () => { if (confirm('Obrisati sav spremljeni napredak?')) { localStorage.removeItem(STORE_KEY); location.reload(); } };
+  wrap.appendChild(r); sb.appendChild(wrap);
+})();
 </script>
 </body>
 </html>
