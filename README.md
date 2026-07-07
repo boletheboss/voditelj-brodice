@@ -25,7 +25,7 @@ pregledno gradivo + dijagrami + igre + kvizovi + simulacija ispita.
 
 ### 2. Navigacija
 - Osnovni pojmovi: koordinate (φ, λ), mjerne jedinice (Nm, kabel, čvor), Merkatorova karta.
-- Znakovi na pomorskim kartama (tabovi: **obličje obale / vrsta dna / skraćenice**, 3 jezika).
+- Znakovi na pomorskim kartama — 5 kategorija (**obličje obale / vrsta dna / skraćenice / opasnosti na karti / ostale oznake**), trojezično (nj./hr./eng.).
 - **Lateralne oznake** (sustav „A" — crveno lijevo, zeleno desno) s dijagramom.
 - **Kardinalne oznake** (N/E/S/W kvadranti: boje, čunjevi, svjetla).
 - **Oznake opasnosti**: usamljena, posebne, nove opasnosti (s animacijom svjetla).
@@ -76,7 +76,7 @@ pregledno gradivo + dijagrami + igre + kvizovi + simulacija ispita.
 |----------|------|
 | **Sidebar + pretraga** | Navigacija po poglavljima i pretraga sadržaja. |
 | **Progress bar** | Traka napretka čitanja pri skrolanju. |
-| **Kvizovi** | 27 pitanja (met. 6 · nav. 5 · pravila 5 · mornarski 4 · radio 4 · motoristika 3). Nasumičan redoslijed pitanja i odgovora, objašnjenja, **„Ponovi netočne"**. |
+| **Kvizovi** | **120 pitanja** (met. 18 · nav. 23 · pravila 27 · mornarski 20 · radio 16 · motoristika 16). Nasumičan redoslijed pitanja i odgovora, objašnjenja, **„Ponovi netočne"**. |
 | **Simulacija ispita** | Vidi ispod. |
 | **Igra: svjetla plovila** | 8 scenarija — prepoznaj tip plovila po svjetlima. |
 | **Igra: signalne zastavice** | Memory-igra (8 parova slovo ↔ značenje). |
@@ -88,7 +88,7 @@ pregledno gradivo + dijagrami + igre + kvizovi + simulacija ispita.
 
 ### 📝 Simulacija ispita
 Probni ispit u formatu pravog ispita:
-- Izbor broja pitanja: **10 / 20 / sve (27)**, nasumično iz svih poglavlja.
+- Izbor broja pitanja: **10 / 20 / sve (120)**, nasumično iz svih poglavlja.
 - **Tajmer** s odbrojavanjem (1 min po pitanju), jedno pitanje odjednom, kretanje naprijed/nazad.
 - Točni odgovori **skriveni tijekom ispita** (prikazuju se tek na kraju).
 - Rezultat: **Položio / Pao** uz prag **80%**, **razrada po područjima**, **pregled svih grešaka**
@@ -121,6 +121,8 @@ voditelj-brodice-app/
 - Dodano **pamćenje napretka** (localStorage) + „Nastavi gdje si stao".
 - Kvizovi: **nasumičan redoslijed** pitanja/odgovora + **„Ponovi netočne"**.
 - Dodana **Simulacija ispita**.
+- Dopunjeni **Znakovi na pomorskim kartama** — 5 kategorija (dodane „Opasnosti na karti" i „Ostale oznake" + nedostajući redovi), sve prema priručniku.
+- **Fond pitanja proširen s 27 na 120** (svjetla, znakovi, oprema, motoristika, VHF, propisi…), utemeljen na priručniku i ispitnom programu. Simulacija ispita ih automatski koristi.
 
 ---
 
@@ -131,16 +133,17 @@ Poredano po utjecaju na učenje. Detaljna razrada je u [`ANALIZA-POBOLJSANJA.md`
 | Prioritet | Zahvat | Zašto | Trud |
 |-----------|--------|-------|------|
 | **1** | **Flashcards** (kartice „okreni + znam/ne znam") | Najbolje za gradivo napamet: vjetrovi, svjetla, zastavice, fonetska abeceda, VHF kanali. Ponavlja netočne. | srednji |
-| **2** | **Više kviz-pitanja** (~15–20 po poglavlju) | Sada 27 ukupno — veći fond = bolja priprema i raznovrsnija simulacija ispita. | srednji (sadržaj) |
-| **3** | **Proširiti igru zastavica** na svih 26 slova + brojeve, sa **stvarnim izgledom zastavica** | Sada pokriva samo 8 slova bez slika. | srednji |
-| **4** | **Proširiti igru svjetala** | Dodati tegljenje (teglač + tegljeno), bagerovanje, nasukano kao zaseban scenarij; „obrnuti" mod (sastavi svjetla). | srednji |
-| **5** | **Offline / PWA** (manifest + service worker) | Da radi bez interneta na moru/telefonu. | srednji |
-| **6** | **Ispis / cheat-sheet** | Jedna stranica za štrebanje (Beaufort, svjetla, signali) prilagođena ispisu. | mali |
-| **7** | **Svijetla tema** + **tipkovnica za kvizove** (1–4, Enter) | Čitljivost na suncu i brže rješavanje. | mali |
+| **2** | **Proširiti igru zastavica** na svih 26 slova + brojeve, sa **stvarnim izgledom zastavica** | Sada pokriva samo 8 slova bez slika. | srednji |
+| **3** | **Proširiti igru svjetala** | Dodati tegljenje (teglač + tegljeno), bagerovanje, nasukano kao zaseban scenarij; „obrnuti" mod (sastavi svjetla). | srednji |
+| **4** | **Offline / PWA** (manifest + service worker) | Da radi bez interneta na moru/telefonu. | srednji |
+| **5** | **Ispis / cheat-sheet** | Jedna stranica za štrebanje (Beaufort, svjetla, signali) prilagođena ispisu. | mali |
+| **6** | **Svijetla tema** + **tipkovnica za kvizove** (1–4, Enter) | Čitljivost na suncu i brže rješavanje. | mali |
+| **7** | **Još pitanja + slike** | Dodati pitanja sa slikama svjetala/oznaka i proširiti fond prema službenom ispitnom katalogu. | srednji |
+
+✅ **Gotovo:** fond pitanja proširen na 120 · dopunjeni znakovi na kartama (5 kategorija) · simulacija ispita · pamćenje napretka · ispravak Beaufort tablice.
 
 ### Manje sadržajne dorade
 - Provjeriti oznaku svjetla `Git` (vjerojatno OCR-typo za `Glt` — *Gleichtaktfeuer / Izo*).
-- Dodati kviz-pitanja za motoristiku (intervali održavanja, 2-/4-taktni) — trenutno najmanje pitanja.
 
 ---
 

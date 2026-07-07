@@ -1489,6 +1489,8 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
         <button class="tab-btn active" data-tab="obale">Obličje obale</button>
         <button class="tab-btn" data-tab="dno">Vrsta dna</button>
         <button class="tab-btn" data-tab="skracenice">Skraćenice</button>
+        <button class="tab-btn" data-tab="opasnosti">Opasnosti (karta)</button>
+        <button class="tab-btn" data-tab="ostale">Ostale oznake</button>
       </div>
       <div class="tab-panel active" data-panel="obale">
         <table>
@@ -1504,6 +1506,7 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
             <tr><td>Marina</td><td>Marina</td><td>Boat Harbour, Marina</td></tr>
             <tr><td>Insel, Inseln</td><td>O-Otok, Otoci</td><td>Is - Island</td></tr>
             <tr><td>Halbinsel</td><td>Pol - poluotok</td><td>Pen - Peninsula</td></tr>
+            <tr><td>Gefährliche Untiefe</td><td>Plić - Opasna plićina</td><td>Obstn - Shoal</td></tr>
             <tr><td>Kap</td><td>Rt</td><td>C - Cape</td></tr>
           </tbody>
         </table>
@@ -1518,8 +1521,12 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
             <tr><td>K-Kies</td><td>š-šljunak</td><td>G-Gravel</td></tr>
             <tr><td>St-Steine</td><td>k-kamenje</td><td>St-Stones</td></tr>
             <tr><td>Fls. - Felsen</td><td>Gr - Greben</td><td>R - Rock</td></tr>
+            <tr><td>Klippe</td><td>Hr - Hrid</td><td>R - Rock</td></tr>
             <tr><td>Koralle</td><td>kor - Koralj</td><td>Co - Coral</td></tr>
             <tr><td>Muscheln</td><td>šk - školjke</td><td>Sh - Shells</td></tr>
+            <tr><td>Grs. - Seegras</td><td>t - trava</td><td>Wd - See-weed, Grass</td></tr>
+            <tr><td>Bank</td><td>Bk - Banak, Brak</td><td>Bk - Bank</td></tr>
+            <tr><td>Untf. - Gefährliche Untiefe</td><td>Plić - Opasna plićina</td><td>Obstn - Shoal</td></tr>
           </tbody>
         </table>
       </div>
@@ -1528,12 +1535,70 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
           <thead><tr><th>Njemački</th><th>Hrvatski</th><th>Engleski</th></tr></thead>
           <tbody>
             <tr><td>Siehe Karte</td><td>V ka - vidi kartu</td><td>See chart</td></tr>
+            <tr><td>Siehe Plan</td><td>V pl - vidi plan</td><td>See plan</td></tr>
             <tr><td>Verboten</td><td>zab - zabranjeno</td><td>prohib - Prohibited</td></tr>
             <tr><td>ungefähr</td><td>prib - približno</td><td>approx - Approximate</td></tr>
             <tr><td>Knoten (Sm pro Stunde)</td><td>čv - čvor (M/sat)</td><td>kn - Knot (M/h)</td></tr>
             <tr><td>Sm - Seemeile</td><td>M - morska milja</td><td>M - Nautical mile</td></tr>
+            <tr><td>Nachrichten für Seefahrer</td><td>OZP - Oglas za pomorce</td><td>NTM - Notices to Marines</td></tr>
+            <tr><td>Zeitweilig</td><td>T - privremen</td><td>T - Temporary</td></tr>
+            <tr><td>Kabellänge</td><td>kab - kabel (duljina)</td><td>kab - Cable length</td></tr>
             <tr><td>(φ)Geographische Breite</td><td>(φ)Lat - geogr. širina</td><td>(φ)Lat - Latitude</td></tr>
             <tr><td>(λ)Geographische Länge</td><td>(λ)Long - geog. duljina</td><td>(λ)Long - Longitude</td></tr>
+            <tr><td>° Grad</td><td>° Stupanj</td><td>° Degree</td></tr>
+            <tr><td>′ Bogenminute</td><td>′ Minuta luka</td><td>′ Minute of arc</td></tr>
+            <tr><td>″ Bogensekunde</td><td>″ Sekunda luka</td><td>″ Second of arc</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tab-panel" data-panel="opasnosti">
+        <p style="font-size:.85rem;color:var(--gray);margin-bottom:.5rem">Oznake opasnosti na pomorskoj karti (grebeni, podrtine, pouzdanost pozicije).</p>
+        <table>
+          <thead><tr><th>Njemački</th><th>Hrvatski</th><th>Engleski</th></tr></thead>
+          <tbody>
+            <tr><td>Fels trockenfallend</td><td>Greben suh za niske vode</td><td>Rock which covers and uncovers</td></tr>
+            <tr><td>Fels (Riff) in Höhe des Kartennulls</td><td>Greben u razini hidrografske nule</td><td>Rock awash at chart datum</td></tr>
+            <tr><td>Gefährliche Unterwasserklippe (Tiefe unbekannt)</td><td>Podvodni greben opasan za navigaciju (dubina nepoznata)</td><td>Dangerous sunken rock (depth unknown)</td></tr>
+            <tr><td>Gefährliche Unterwasserklippe (Tiefe bekannt)</td><td>Opasan podvodni greben (dubina poznata)</td><td>Dangerous sunken rock (depth known)</td></tr>
+            <tr><td>Tiefe unbekannt</td><td>Dubina nepoznata</td><td>Depth unknown</td></tr>
+            <tr><td>Tiefe bekannt</td><td>Dubina poznata</td><td>Depth known</td></tr>
+            <tr><td>Wrack, sichtbar bei Niedrigwasser</td><td>Nasukana podrtina vidljiva za niske vode</td><td>Wreck showing hull/superstructure</td></tr>
+            <tr><td>Wrack - nur Mast(en) sichtbar</td><td>Podrtina (vidi se samo jarbol(i))</td><td>Wreck, only mast(s) visible</td></tr>
+            <tr><td>Wk - Wrack, Tiefe bekannt</td><td>Podrtina, dubina poznata</td><td>Wk - Wreck, depth known</td></tr>
+            <tr><td>Ungefährliches Wrack (Tiefe unbekannt)</td><td>Neopasna podrtina (dubina nepoznata)</td><td>Not dangerous wreck (depth unknown)</td></tr>
+            <tr><td>Untf - Untiefe</td><td>Plić - Plićina</td><td>Obstn - Shoal</td></tr>
+            <tr><td>Bk - Bank</td><td>Bk - Banak (Brak)</td><td>Bk - Bank</td></tr>
+            <tr><td>Riff</td><td>Gr - Greben</td><td>R - Rock</td></tr>
+            <tr><td>Klippe</td><td>Hr - Hrid</td><td>R - Rock</td></tr>
+            <tr><td>annähernde Position</td><td>PA - Približna pozicija</td><td>PA - Position approximate</td></tr>
+            <tr><td>zweifelhafte Position</td><td>PD - Sumnjiva pozicija</td><td>PD - Position doubtful</td></tr>
+            <tr><td>Existenz zweifelhaft</td><td>ED - Postojanje sumnjivo</td><td>ED - Existence doubtful</td></tr>
+            <tr><td>Sperrgebiet</td><td>Zabranjeno područje</td><td>Restricted (Prohibited) area</td></tr>
+            <tr><td>feste und schwimmende Stangenbaken</td><td>Usađene i plutajuće oznake</td><td>Fixed and floating beacon</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tab-panel" data-panel="ostale">
+        <p style="font-size:.85rem;color:var(--gray);margin-bottom:.5rem">Ostale oznake na karti (dubine, sidrišta, kabeli, struje).</p>
+        <table>
+          <thead><tr><th>Njemački</th><th>Hrvatski</th><th>Engleski</th></tr></thead>
+          <tbody>
+            <tr><td>Tiefe 2 m (Isobate)</td><td>Dubina 2 m (Izobata)</td><td>Depth 2 m</td></tr>
+            <tr><td>Tiefe 5 m</td><td>Dubina 5 m</td><td>Depth 5 m</td></tr>
+            <tr><td>Tiefe 10 m</td><td>Dubina 10 m</td><td>Depth 10 m</td></tr>
+            <tr><td>L-S Lotsenstelle</td><td>Pilotska stanica</td><td>Pilot station</td></tr>
+            <tr><td>Ankerplatz für grosse Schiffe</td><td>Sidrište za velike brodove</td><td>Anchorage for large vessels</td></tr>
+            <tr><td>Ankerplatz für kleine Schiffe</td><td>Sidrište za male brodove</td><td>Anchorage for small vessels</td></tr>
+            <tr><td>Ankern verboten</td><td>Zabranjeno sidrenje</td><td>Anchorage prohibited</td></tr>
+            <tr><td>Verkehrstrennungsgebiet</td><td>Odvojene rute prometa</td><td>Traffic separation scheme</td></tr>
+            <tr><td>Unterwasserkabel</td><td>Podvodni kabel</td><td>Submarine cable</td></tr>
+            <tr><td>Unterwasser-Rohrleitung</td><td>Podvodni cjevovod</td><td>Submarine pipeline</td></tr>
+            <tr><td>Fischereigrenze</td><td>Granica područja ribolova</td><td>Limit of fishing zone</td></tr>
+            <tr><td>Grenze eines Sperrgebietes</td><td>Granica zabranjenog područja</td><td>Limit of restricted area</td></tr>
+            <tr><td>Strömung allgemein (Stärke)</td><td>Struja općenito (brzina)</td><td>Current in general (rate)</td></tr>
+            <tr><td>Flutstrom</td><td>Struja plime</td><td>Flood stream</td></tr>
+            <tr><td>Ebbstrom</td><td>Struja oseke</td><td>Ebb stream</td></tr>
+            <tr><td>Radarantwortbake</td><td>Uzvratna radar oznaka</td><td>Radar responder beacon</td></tr>
           </tbody>
         </table>
       </div>
@@ -3732,6 +3797,138 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     tabs.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
   });
 });
+
+// ── DODATNA PITANJA (prošireni fond za kvizove i simulaciju ispita) ──
+(function(){
+  const EXTRA = {
+    'kviz-meteorologija': [
+      { q: 'Iz kojeg smjera puše jugo (široko)?', o: ['NE','SE','SW','NW'], c: 1, e: 'Jugo (široko) puše iz smjera SE, donosi kišu i visoku vodu.' },
+      { q: 'Koji vjetar donosi kišu i može trajati i do tri dana?', o: ['Bura','Maestral','Jugo','Tramuntana'], c: 2, e: 'Jugo je ciklonski vjetar s kišom, često traje do tri dana.' },
+      { q: 'Iz kojeg smjera puše lebić (garbin)?', o: ['NW','SW','SE','N'], c: 1, e: 'Lebić (garbin) puše iz SW, dolazi brzo i može doseći 12 Bo.' },
+      { q: 'Anticiklonska bura ima smjer i tlak:', o: ['NNE, visoki tlak','ENE, niski tlak','SE, niski tlak','NW, visoki tlak'], c: 0, e: 'Anticiklonska bura: smjer NNE, barometar visok.' },
+      { q: 'Ciklonska bura („Levantara") ima smjer i tlak:', o: ['NNE, visoki tlak','ENE, niski tlak','S, niski tlak','NW, visoki'], c: 1, e: 'Ciklonska bura: smjer ENE, barometar nizak.' },
+      { q: 'Nevera (neverin) je vjetar koji:', o: ['puše danima iz NE','dolazi iznenada i traje kratko (1-2 h), vrlo opasan','je uvijek slab i povoljan','puše samo zimi'], c: 1, e: 'Nevera dolazi iznenada, traje 1-2 sata, do 12 Bo; javlja se ljeti pri sparnom vremenu.' },
+      { q: 'Rumenilo pri izlasku sunca predznak je:', o: ['lijepog vremena','lošeg vremena','bure','magle'], c: 1, e: 'Rumenilo pri izlasku sunca najavljuje loše vrijeme (zalazak = lijepo).' },
+      { q: 'Magla na Jadranu obično nastaje pri:', o: ['visokom tlaku i niskoj temperaturi','niskom tlaku i visokoj temperaturi','jakom jugu','buri'], c: 0, e: 'Magla nastaje pri visokom barometru i niskoj temperaturi, češće na sjevernom Jadranu zimi.' },
+      { q: 'Vjetar je strujanje zraka:', o: ['iz područja nižeg u područje višeg tlaka','iz područja višeg u područje nižeg tlaka','uvijek prema jugu','neovisno o tlaku'], c: 1, e: 'Zrak struji iz područja višeg (hladniji) prema nižem tlaku (topliji).' },
+      { q: 'Kako se zove 12. stupanj Beaufortove skale?', o: ['Olujan vjetar','Jaka oluja','Orkan','Žestoka oluja'], c: 2, e: 'Bo 12 = Orkan (najjači).' },
+      { q: 'Petersonova skala opisuje:', o: ['jačinu vjetra','stanje mora','atmosferski tlak','temperaturu zraka'], c: 1, e: 'Petersonova skala (0-9) opisuje stanje mora, Beaufortova (0-12) jačinu vjetra.' },
+      { q: 'Koliko iznosi srednji atmosferski tlak na razini mora u mm Hg?', o: ['760 mm Hg','1013 mm Hg','1000 mm Hg','736 mm Hg'], c: 0, e: 'Srednji tlak ≈ 1013 mbar = 760 mm Hg.' }
+    ],
+    'kviz-navigacija': [
+      { q: 'Kolika je duljina jedne nautičke milje (Nm)?', o: ['1000 m','1609 m','1852 m','2000 m'], c: 2, e: '1 Nm = 1852 m; odgovara 1 minuti geografske širine.' },
+      { q: 'Jedna minuta geografske širine odgovara:', o: ['1 kabelu','1 nautičkoj milji','10 nautičkih milja','1 stupnju'], c: 1, e: '1′ širine = 1 Nm = 1852 m.' },
+      { q: 'Koliko iznosi jedan kabel (kab)?', o: ['185,2 m','1852 m','100 m','500 m'], c: 0, e: '1 kabel = 1/10 Nm = 185,2 m.' },
+      { q: 'Jedan čvor (čv) je jedinica za:', o: ['udaljenost','brzinu (1 Nm/sat)','dubinu','kut'], c: 1, e: '1 čvor = 1 nautička milja na sat.' },
+      { q: 'U sustavu IALA „A", oznaka lijeve strane plovnog puta (pri dolasku s otvorenog mora) je:', o: ['zelena, čunjasta','crvena, valjkasta','žuta','crno-žuta'], c: 1, e: 'Sustav A: crveno (valjkasto) na lijevoj, zeleno (čunjasto) na desnoj strani.' },
+      { q: 'Oznaka desne strane plovnog puta u sustavu „A" je:', o: ['crvena valjkasta','zelena čunjasta','žuta s križem','crna s kuglama'], c: 1, e: 'Desna strana = zelena, čunjasta oznaka.' },
+      { q: 'Sjeverna (N) kardinalna oznaka obojena je:', o: ['žuto iznad crnog','crno iznad žutog','samo crveno','samo žuto'], c: 1, e: 'N kardinalna: crno iznad žutog, 2 crna čunja vrhovima prema gore.' },
+      { q: 'Južna (S) kardinalna oznaka ima čunjeve:', o: ['vrhovima prema gore','vrhovima prema dolje','bazama jednu prema drugoj','vrhovima jedan prema drugom'], c: 1, e: 'S kardinalna: žuto iznad crnog, 2 čunja vrhovima prema dolje.' },
+      { q: 'Oznaka usamljene opasnosti na vrhu ima:', o: ['žuti križ','dvije crne kugle','jedan crveni valjak','zeleni čunj'], c: 1, e: 'Usamljena opasnost: crno s crvenim pojasom, 2 crne kugle, svjetlo Bl(2) bijelo.' },
+      { q: 'Posebna oznaka obojena je i ima vršni znak:', o: ['crveno, kugla','žuto, znak „X"','zeleno, čunj','crno, kugle'], c: 1, e: 'Posebna oznaka: žuta, vršni znak žuti „X", žuto svjetlo.' },
+      { q: 'Oznaka „nove opasnosti" (od 2014.) obojena je:', o: ['crveno-zeleno','plavo-žuto, sa žutim križem','crno-žuto','samo bijelo'], c: 1, e: 'Nova opasnost: plavo-žute pruge, žuti križ na vrhu, svjetlo naizmjenično plavo-žuto.' },
+      { q: 'Oznaka svjetionika „C Bl 5s 25m 5M" znači:', o: ['crveni bljesak svakih 5 s, visina 25 m, vidljivost 5 Nm','zeleni bljesak, 25 Nm','bijelo stalno svjetlo','5 bljeskova u minuti'], c: 0, e: 'C=crveno, Bl=bljesak, 5s period, 25m nadmorska visina, 5M=5 Nm vidljivost.' },
+      { q: 'Varijacija je kut između:', o: ['pravog i magnetskog meridijana','magnetskog meridijana i meridijana kompasa','uzdužnice broda i sjevera','dva azimuta'], c: 0, e: 'Varijacija = kut Np-Nm (utjecaj zemaljskog magnetizma).' },
+      { q: 'Devijacija nastaje zbog:', o: ['zemaljskog magnetizma','brodskog magnetizma (metala na plovilu)','morskih struja','vjetra'], c: 1, e: 'Devijacija = kut Nm-Nk, uzrokovan metalnim dijelovima plovila; ovisi o kursu.' },
+      { q: 'Formula za pretvaranje kursa s karte na kompas glasi:', o: ['Kk = Kp − (±Var) − (±Dev)','Kk = Kp + Var + Dev','Kp = Kk − Var − Dev','Kk = Kp × Var'], c: 0, e: 'S karte na kompas: Kk = Kp − (±Var) − (±Dev). Obrnuto: Kp = Kk + (±Var) + (±Dev).' },
+      { q: 'Kompas (busola) punjen je tekućinom koja je:', o: ['čista voda','50% voda i 50% alkohol','morska voda','ulje'], c: 1, e: 'Busola je punjena smjesom 50% vode i 50% alkohola.' },
+      { q: 'Zanošenje uslijed vjetra (deriva) u desno od kursa pravog ima predznak:', o: ['(+)','(−)','nema predznak','ovisi o struji'], c: 0, e: 'ZuV (+) = zanošenje udesno od Kp; (−) = ulijevo.' },
+      { q: 'Iznad 70° geografske širine (Arktik/Antarktik) umjesto Merkatorove koristi se:', o: ['plosnata karta','stereografska karta','planinarska karta','nikakva'], c: 1, e: 'Za φ>70° Merkatorova karta se ne primjenjuje, već stereografska.' }
+    ],
+    'kviz-colregs': [
+      { q: 'Bočna svjetla plovila osvjetljavaju luk horizonta od:', o: ['112,5°','135°','225°','360°'], c: 0, e: 'Bočna svjetla: 112,5° (=10 vjetrova) svako.' },
+      { q: 'Lijevo bočno svjetlo je uvijek boje:', o: ['zelene','crvene','bijele','žute'], c: 1, e: 'Lijevi bok = crveno, desni bok = zeleno.' },
+      { q: 'Jarbolno svjetlo je bijele boje i osvjetljava luk od:', o: ['112,5°','135°','225°','360°'], c: 2, e: 'Jarbolno svjetlo: bijelo, 225° (=20 vjetrova).' },
+      { q: 'Krmeno svjetlo osvjetljava luk horizonta od:', o: ['112,5°','135°','225°','360°'], c: 1, e: 'Krmeno svjetlo: bijelo, 135° (=12 vjetrova).' },
+      { q: 'Svjetlo za tegljenje je boje:', o: ['crvene','zelene','žute','plave'], c: 2, e: 'Svjetlo za tegljenje isto je kao krmeno, ali je uvijek žute boje.' },
+      { q: 'Jedan kratki zvižduk (●) znači:', o: ['mijenjam kurs u desno','mijenjam kurs u lijevo','strojevi voze krmom','ne razumijem namjeru'], c: 0, e: '● = mijenjam kurs u desno.' },
+      { q: 'Dva kratka zvižduka (●●) znače:', o: ['mijenjam kurs u desno','mijenjam kurs u lijevo','strojevi voze krmom','pretjecanje'], c: 1, e: '●● = mijenjam kurs u lijevo.' },
+      { q: 'Tri kratka zvižduka (●●●) znače:', o: ['mijenjam kurs u desno','moji strojevi voze krmom','opasnost','usidren sam'], c: 1, e: '●●● = moji strojevi voze krmom.' },
+      { q: 'Pet ili više kratkih zvižduka znači:', o: ['pozdrav','ne razumijem namjeru drugog / upozorenje na opasnost od sudara','usidren sam','tražim peljara'], c: 1, e: '●●●●● = upozorenje: ne razumijem namjere drugog plovila za izbjegavanje sudara.' },
+      { q: 'Plovilo na mehanički pogon koje se kreće kroz vodu u magli daje:', o: ['1 dugi zvuk svake 2 min','2 duga zvuka svake 2 min','zvono svake minute','5 kratkih'], c: 0, e: 'Mehanički pogon, kreće se: 1 dugi zvuk svake 2 minute; ne kreće se: 2 duga.' },
+      { q: 'Usidreno plovilo kraće od 100 m u magli daje:', o: ['1 dugi zvuk','zvono 5 s svake minute','2 duga zvuka','gong'], c: 1, e: 'Usidreno <100 m: zvono 5 s svake minute; ≥100 m dodatno i gong.' },
+      { q: 'Plovilo na mehanički pogon mora ustupiti put:', o: ['samo većim plovilima','jedrenjaku, ribarici, plovilu nesposobnom za manovru i POMM','nikome','samo tankerima'], c: 1, e: 'Mehanički pogon ustupa: jedrenjacima, ribaricama, NUC i POMM plovilima.' },
+      { q: 'Kod presijecanja kurseva uklanja se plovilo koje drugo vidi:', o: ['sa svoje lijeve strane','sa svoje desne strane','ispred pramca','iza krme'], c: 1, e: 'Uklanja se ono koje drugo plovilo vidi sa svoje desne strane; skreće udesno.' },
+      { q: 'Pri susretu u gotovo suprotnim kursevima oba plovila skreću:', o: ['u lijevo','u desno','zadržavaju kurs','zaustavljaju se'], c: 1, e: 'Oba skreću u desno i mimoilaze se lijevim bokom.' },
+      { q: 'Plovilo koje pretječe drugo plovilo dužno je:', o: ['zadržati kurs','ukloniti se (zaobići) plovilu koje sustiže','ubrzati','dati 5 kratkih'], c: 1, e: 'Plovilo koje pretječe uvijek se uklanja plovilu koje sustiže.' },
+      { q: 'Plovilo nesposobno za manovru (N.U.C.) noću pokazuje:', o: ['2 crvena kružna svjetla vertikalno','2 zelena kružna svjetla','bijelo iznad crvenog','3 crvena'], c: 0, e: 'N.U.C.: dva crvena kružna svjetla, jedno iznad drugog (danju 2 crne kugle).' },
+      { q: 'Plovilo ograničeno svojom gazom pokazuje:', o: ['2 crvena kružna','3 crvena kružna svjetla vertikalno (danju cilindar)','bijelo iznad crvenog','zeleno iznad bijelog'], c: 1, e: 'Ograničeno gazom: 3 crvena kružna svjetla okomito; danju crni cilindar.' },
+      { q: 'Plovilo u službi pilotaže (P.U.S.P.) pokazuje:', o: ['bijelo iznad crvenog kružnog svjetla','crveno iznad bijelog','2 crvena','zeleno iznad bijelog'], c: 0, e: 'Pilotaža: bijelo kružno iznad crvenog kružnog svjetla („white over red, pilot ahead").' },
+      { q: 'Ribarica koja koća pokazuje kružna svjetla:', o: ['crveno iznad bijelog','zeleno iznad bijelog','2 crvena','bijelo iznad crvenog'], c: 1, e: 'Koćarenje: zeleno iznad bijelog kružnog svjetla.' },
+      { q: 'Usidreno plovilo dulje od 50 m noću pokazuje:', o: ['jedno bijelo kružno svjetlo','dva bijela kružna svjetla (pramac više, krma niže)','crveno svjetlo','ništa'], c: 1, e: 'Usidreno >50 m: dva bijela kružna svjetla, na pramcu više i na krmi niže.' },
+      { q: 'Dnevna signalna tijela (kugle, čunjevi, cilindar) su boje:', o: ['bijele','crne','crvene','žute'], c: 1, e: 'Signalna tijela su crne boje i ističu se danju.' },
+      { q: 'Koji od navedenih je signal opasnosti (pogibelji)?', o: ['zeleni bljesak','crvena raketa/buktinja i narančasti dim','plavo rotacijsko svjetlo','žuti dim'], c: 1, e: 'Signali opasnosti: crvene rakete/buktinje, narančasti dim, MAYDAY, SOS, kvadratna zastava s kuglom, dizanje/spuštanje raširenih ruku.' }
+    ],
+    'kviz-motoristika': [
+      { q: 'Koji je redoslijed taktova kod četverotaktnog motora?', o: ['usis, kompresija, ekspanzija, ispuh','ispuh, usis, kompresija, ekspanzija','kompresija, usis, ispuh, ekspanzija','usis, ispuh, kompresija, ekspanzija'], c: 0, e: '1. usis, 2. kompresija (sabijanje), 3. ekspanzija (radni takt), 4. ispuh.' },
+      { q: 'Koji takt je „radni" (daje snagu) kod 4-taktnog motora?', o: ['1. usis','2. kompresija','3. ekspanzija','4. ispuh'], c: 2, e: 'Radni takt je 3. — ekspanzija (izgaranje i širenje plinova gura klip).' },
+      { q: 'Kod benzinskog motora smjesa se pali:', o: ['iskrom svjećice','samo kompresijom','ubrizgavanjem vode','svjetlom'], c: 0, e: 'Benzinski: iskra svjećice pali smjesu zraka i benzina.' },
+      { q: 'Kod Diesel motora gorivo se pali:', o: ['iskrom svjećice','samozapaljenjem uslijed visoke temperature (kompresije)','vanjskim plamenom','elektrolizom'], c: 1, e: 'Diesel: zrak se sabije (35-45 bar, 500-650°C), ubrizga se gorivo koje se samozapali.' },
+      { q: 'Koji je omjer ulja i benzina za dvotaktni vanbrodski motor?', o: ['1:10','1:25','1:50','1:100'], c: 2, e: 'Za suvremene vanbrodske 2-taktne motore omjer je 1:50 (ulje:benzin).' },
+      { q: 'Radni tlak ulja u motoru je približno:', o: ['0,5 bar','3 bara','10 bara','30 bara'], c: 1, e: 'Tlak ulja ≈ 3 bara; ako postoji hladnjak ulja, nešto viši od tlaka rashladne vode.' },
+      { q: 'Radna temperatura motora kod indirektnog hlađenja je oko:', o: ['40°C','60°C','80°C','120°C'], c: 2, e: 'Indirektno hlađenje ≈ 80°C, direktno hlađenje ≈ 60°C.' },
+      { q: 'Radna temperatura motora kod direktnog hlađenja je oko:', o: ['60°C','80°C','100°C','120°C'], c: 0, e: 'Direktno (morem) ≈ 60°C; indirektno ≈ 80°C.' },
+      { q: 'Zamjena ulja i filtra ulja preporuča se otprilike svakih:', o: ['10 sati','100 sati rada','300 sati','600 sati'], c: 1, e: 'Zamjena ulja i filtra ≈ svakih 100 sati rada.' },
+      { q: 'Impeler je dio:', o: ['sustava paljenja','sustava hlađenja (crpke morske vode)','kormilarskog uređaja','sidrenog vitla'], c: 1, e: 'Impeler je gumeno kolo crpke za rashladnu (morsku) vodu; zamjenjuje se povremeno.' },
+      { q: 'Izgorjelo ulje iz motora treba:', o: ['ispustiti u more','predati na benzinsku stanicu / sabirno mjesto','baciti u kaljužu','spaliti'], c: 1, e: 'Zabranjeno je ispuštanje ulja u more; izgorjelo ulje predaje se ovlaštenom sabirnom mjestu.' },
+      { q: 'Prijenosni aparat za gašenje požara na brodici je tipa:', o: ['A','B','ABC','CO2 samo'], c: 2, e: 'Propisan je prijenosni aparat za gašenje požara tipa ABC.' },
+      { q: 'Jadransko more se prema propisima o zaštiti tretira kao:', o: ['obično more','posebno područje (zabranjeno ispuštanje otpada i ulja)','slobodna zona','ribolovna zona'], c: 1, e: 'Jadran je „posebno područje" — zabranjeno ispuštanje ulja, tekućih i krutih opasnih tvari.' }
+    ],
+    'kviz-mornarski': [
+      { q: 'Duljina sidrenog konopa pri sidrenju treba biti otprilike:', o: ['jednaka dubini mora','2× dubina mora','3× dubina mora','10× dubina mora'], c: 2, e: 'Preporuka: duljina sidrenog konopa = 3× dubina mora.' },
+      { q: 'Ako je sidreni konop biljni ili najlonski, između sidra i konopa umeće se:', o: ['ništa','najmanje 5 m lanca','20 m lanca','plutača'], c: 1, e: 'Umeće se najmanje 5 m lanca između sidra i konopa (radi držanja i zaštite).' },
+      { q: 'Najbolje dno za sidrenje je:', o: ['stijena i koralji','mulj, pijesak, šljunak','trava','beton'], c: 1, e: 'Najbolje drži: a) mulj, b) pijesak, c) šljunak.' },
+      { q: 'Patent sidra su tipa:', o: ['admiralitetno','Danforth i Pflugschar','plug i mrtvo','samo betonsko'], c: 1, e: 'Patent sidra: tip Danforth i tip Pflugschar; uz admiralitetno sidro.' },
+      { q: 'Koji uzao služi za vezanje konopa za okov sidra?', o: ['muški uzao','sidreni uzao','osmica','pašnjak'], c: 1, e: 'Sidreni uzao je jedan od najsigurnijih za vez konopa na sidro.' },
+      { q: 'Pašnjak (uzao) služi za:', o: ['spajanje dvaju konopa','izradu petlje koja ne kliže','vez na oblicu','dizanje jedra'], c: 1, e: 'Pašnjak se koristi za izradu petlje koja ne kliže.' },
+      { q: 'Muški uzao služi za:', o: ['brzo spajanje dvaju konopa','vez sidra','izradu petlje','spuštanje mreže'], c: 0, e: 'Muški uzao služi za brzo spajanje dvaju konopa.' },
+      { q: 'Koliko pojaseva za spašavanje mora biti na brodici?', o: ['jedan ukupno','jedan po osobi','dva','po volji'], c: 1, e: 'Propisano: jedan pojas za spašavanje po svakoj osobi na plovilu.' },
+      { q: 'Propisana minimalna količina pitke vode na brodici je:', o: ['0,8 l po osobi na dan','5 l ukupno','1 l po plovilu','nije propisano'], c: 0, e: 'Najmanje 0,8 litre pitke vode po osobi na dan.' },
+      { q: 'Za plovidbu na otvorenom moru (osim obalne opreme) obavezni su i:', o: ['samo vesla','kompas i ažurirane pomorske karte','samo sidro','ništa dodatno'], c: 1, e: 'Otvoreno more traži i kompas, pomorske karte, Peljar, Popis svjetionika, šestar, dalekozor, barometar, VHF i dr.' },
+      { q: 'Dalekozor koji se preporuča za plovidbu je:', o: ['3×20','7×50','20×80','bez povećanja'], c: 1, e: 'Preporuča se dalekozor (durbin) 7×50.' },
+      { q: 'Kod manovre „čovjek u moru" kormilo se odmah okreće:', o: ['prema strani na kojoj je čovjek (da krma/propeler ne ozlijede osobu)','na suprotnu stranu','ravno','svejedno je'], c: 0, e: 'Kormilo se postavlja na stranu osobe u moru kako krma i propeler ne bi bili opasni po nju.' },
+      { q: 'Umjetno disanje kod utopljenika izvodi se ritmom otprilike:', o: ['5 puta u minuti','15 puta u minuti','40 puta u minuti','60 puta u minuti'], c: 1, e: 'Ritam umjetnog disanja/reanimacije ≈ 15 u minuti.' },
+      { q: 'Pri temperaturi mora oko 10°C smrt utopljenika nastupa nakon približno:', o: ['pola sata','2 sata','8 sati','24 sata'], c: 1, e: 'Prema tablici: 0°C ≈ ½ h, 10°C ≈ 2 h, 15°C ≈ 8 h, 20°C ≈ 24 h.' },
+      { q: 'Brodica je, prema definiciji, plovilo duljine:', o: ['manje od 12 m','manje od 24 m','manje od 7 m','veće od 12 m'], c: 0, e: 'Brodica je plovilo na vodi duljine manje od 12 m.' },
+      { q: 'Kolut za spašavanje za otvorenu plovidbu ima konop duljine:', o: ['5 m','15 m','30 m','100 m'], c: 2, e: 'Kolut za spašavanje sa svjetlećom oznakom i 30 m konopa.' }
+    ],
+    'kviz-radio': [
+      { q: 'Koji je VHF kanal pozivni i sigurnosni (sluša se stalno)?', o: ['6','16','72','80'], c: 1, e: 'Kanal 16 (156,8 MHz) je pozivni i sigurnosni; sluša se stalno.' },
+      { q: 'Koja frekvencija odgovara VHF kanalu 16?', o: ['121,5 MHz','156,8 MHz','2182 kHz','406 MHz'], c: 1, e: 'VHF kanal 16 = 156,8 MHz.' },
+      { q: 'Poziv „MAYDAY" označava:', o: ['sigurnost','hitnost','pogibelj (opasnost po život)','probni poziv'], c: 2, e: 'MAYDAY = pogibelj — neposredna opasnost po plovilo ili život (npr. prodor vode, požar).' },
+      { q: 'Poziv „PAN PAN" označava:', o: ['pogibelj','hitnost','sigurnost','rutinski razgovor'], c: 1, e: 'PAN PAN = hitnost — odnosi se na sigurnost plovila ili osobe, ali nema neposredne pogibelji.' },
+      { q: 'Poziv „SECURITE" označava:', o: ['pogibelj','hitnost','sigurnost (npr. navigacijsko/meteo upozorenje)','kraj rada'], c: 2, e: 'SECURITE = sigurnosna poruka (navigacijska ili meteorološka upozorenja).' },
+      { q: 'Ispravan redoslijed prvenstva u radioprometu je:', o: ['privatni razgovori, pa pogibelj','pogibelj, hitnost, sigurnost, službene, privatne','sigurnost, pogibelj, hitnost','svi jednako'], c: 1, e: 'Prvenstvo: pogibelj > hitnost > sigurnost > službene obavijesti > privatni razgovori.' },
+      { q: 'Riječ „over" (prijem) znači:', o: ['kraj veze, ne očekujem odgovor','završio sam, očekujem tvoj odgovor','ponovi poruku','tišina'], c: 1, e: '„Over" = završio sam i predajem riječ, očekujem odgovor.' },
+      { q: 'Sigurnosna frekvencija na srednjem valu je:', o: ['2182 kHz','156,8 MHz','500 kHz','16 kHz'], c: 0, e: 'Srednji val: 2182 kHz; UKV/VHF: 156,8 MHz (kanal 16).' },
+      { q: '„Dual watch" znači:', o: ['dvije antene','istovremeno slušanje kanala 16 i jednog radnog kanala','dvostruka snaga','dva radija'], c: 1, e: 'Dual watch = istovremeno praćenje sigurnosnog kanala 16 i jednog radnog kanala.' },
+      { q: 'Besplatni broj nacionalne službe za traganje i spašavanje na moru je:', o: ['112','192','195','9155'], c: 2, e: 'Broj 195 — Nacionalna središnjica za traganje i spašavanje; 112 je jedinstveni EU broj.' },
+      { q: 'Skala čujnosti u radioprometu ima raspon:', o: ['0-3','1-5','1-10','1-100'], c: 1, e: 'Skala čujnosti: 1 (jedva čujem) do 5 (vrlo dobro).' },
+      { q: 'Poziv „MEDICO" koristi se za:', o: ['prijavu dolaska','razgovor s liječnikom preko obalne postaje','naručivanje goriva','test veze'], c: 1, e: 'MEDICO = razgovor s liječnikom (posredovanjem obalne postaje) za ozlijeđenog/bolesnog na plovilu.' }
+    ]
+  };
+
+  function build(it){
+    const q = document.createElement('div');
+    q.className = 'quiz-q';
+    q.dataset.correct = String(it.c);
+    const p = document.createElement('p'); p.textContent = it.q; q.appendChild(p);
+    it.o.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option'; b.dataset.idx = String(i); b.textContent = t;
+      q.appendChild(b);
+    });
+    const e = document.createElement('div'); e.className = 'quiz-explanation'; e.textContent = it.e || ''; q.appendChild(e);
+    return q;
+  }
+
+  Object.keys(EXTRA).forEach(id => {
+    const quiz = document.getElementById(id);
+    if (!quiz) return;
+    const score = quiz.querySelector('.quiz-score');
+    EXTRA[id].forEach(it => quiz.insertBefore(build(it), score));
+  });
+})();
 
 // ── QUIZ ENGINE (nasumičan redoslijed + opcije, pamćenje, ponovi netočne) ──
 function resetQuizQuestion(q){
