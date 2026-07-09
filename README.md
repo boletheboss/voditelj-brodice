@@ -76,7 +76,8 @@ pregledno gradivo + dijagrami + igre + kvizovi + simulacija ispita.
 |----------|------|
 | **Sidebar + pretraga** | Navigacija po poglavljima i pretraga sadržaja. |
 | **Progress bar** | Traka napretka čitanja pri skrolanju. |
-| **Kvizovi** | **120 pitanja** (met. 18 · nav. 23 · pravila 27 · mornarski 20 · radio 16 · motoristika 16). Nasumičan redoslijed pitanja i odgovora, objašnjenja, **„Ponovi netočne"**. |
+| **Kvizovi** | **191 pitanje** (met. 18 · nav. 33 · pravila 38 · mornarski 24 · radio 16 · motoristika 16 · **natuknice Sunny Way 46**). Nasumičan redoslijed pitanja i odgovora, objašnjenja, **„Ponovi netočne"**. |
+| **★ Ispitne natuknice (Sunny Way)** | Poseban kviz s 46 pitanja složenih točno prema natuknicama koje dijeli škola; teme koje se najčešće traže na ispitu. Ulaze i u simulaciju ispita. |
 | **Simulacija ispita** | Vidi ispod. |
 | **Igra: svjetla plovila** | 8 scenarija — prepoznaj tip plovila po svjetlima. |
 | **Igra: signalne zastavice** | Memory-igra (8 parova slovo ↔ značenje). |
@@ -88,7 +89,7 @@ pregledno gradivo + dijagrami + igre + kvizovi + simulacija ispita.
 
 ### 📝 Simulacija ispita
 Probni ispit u formatu pravog ispita:
-- Izbor broja pitanja: **10 / 20 / sve (120)**, nasumično iz svih poglavlja.
+- Izbor broja pitanja: **10 / 20 / sve (191)**, nasumično iz svih poglavlja.
 - **Tajmer** s odbrojavanjem (1 min po pitanju), jedno pitanje odjednom, kretanje naprijed/nazad.
 - Točni odgovori **skriveni tijekom ispita** (prikazuju se tek na kraju).
 - Rezultat: **Položio / Pao** uz prag **80%**, **razrada po područjima**, **pregled svih grešaka**
@@ -116,6 +117,8 @@ voditelj-brodice-app/
 ---
 
 ## ✅ Nedavne izmjene
+- **Fond pitanja proširen na 191** — dodan poseban odjeljak/kviz **★ Ispitne natuknice (Sunny Way)** s 46 pitanja prema natuknicama škole: oznake dubina i vrste dna na karti, sidrenje (3–5× dubina), ronilačke bove, ekvator/Greenwich, smjerovi vjetrova, pravila prednosti, dnevni/noćni znakovi (usidren, N.U.C.), dokumenti i udaljenosti (osiguranje >15 kW, 150 m od plaže, 50 m od brane, 100 m za kupače), tipovi motora te radio (195/VHF 16, dual watch, simplex/duplex, MAYDAY/PAN PAN/SECURITE, fonetska abeceda). Pitanja ulaze i u simulaciju ispita.
+- Dodana sekcija **„Zadaci s kartom"** (praktični dio) + navigacijski računski zadaci (brzina/vrijeme/udaljenost).
 - Ispravljena **Beaufortova tablica** (stupac brzine bio je zamijenjen tlakom kg/m²);
   Beaufort i Peterson razdvojeni.
 - Dodano **pamćenje napretka** (localStorage) + „Nastavi gdje si stao".
@@ -140,7 +143,7 @@ Poredano po utjecaju na učenje. Detaljna razrada je u [`ANALIZA-POBOLJSANJA.md`
 | **6** | **Svijetla tema** + **tipkovnica za kvizove** (1–4, Enter) | Čitljivost na suncu i brže rješavanje. | mali |
 | **7** | **Još pitanja + slike** | Dodati pitanja sa slikama svjetala/oznaka i proširiti fond prema službenom ispitnom katalogu. | srednji |
 
-✅ **Gotovo:** fond pitanja proširen na 120 · dopunjeni znakovi na kartama (5 kategorija) · simulacija ispita · pamćenje napretka · ispravak Beaufort tablice.
+✅ **Gotovo:** fond pitanja proširen na 191 · zadaci s kartom (praktični dio) · dopunjeni znakovi na kartama (5 kategorija) · simulacija ispita · pamćenje napretka · ispravak Beaufort tablice.
 
 ### Manje sadržajne dorade
 - Provjeriti oznaku svjetla `Git` (vjerojatno OCR-typo za `Glt` — *Gleichtaktfeuer / Izo*).

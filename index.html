@@ -1092,6 +1092,7 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
     <a class="nav-link" href="#pozicija-plovila">Pozicija plovila</a>
     <a class="nav-link" href="#kalkulator-kurs">Kalkulator kurseva</a>
     <a class="nav-link" href="#dev-lookup">Tablica devijacije</a>
+    <a class="nav-link" href="#zadaci-karta">Zadaci s kartom</a>
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Pravila plovidbe</div>
@@ -1121,6 +1122,7 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
   <div class="nav-group">
     <div class="nav-group-title">Provjera znanja</div>
     <a class="nav-link" href="#simulacija-ispita">★ Simulacija ispita</a>
+    <a class="nav-link" href="#natuknice-sunnyway">★ Natuknice (Sunny Way)</a>
     <a class="nav-link" href="#kviz-meteorologija">Kviz: Meteorologija</a>
     <a class="nav-link" href="#kviz-navigacija">Kviz: Navigacija</a>
     <a class="nav-link" href="#kviz-colregs">Kviz: Pravila plovidbe</a>
@@ -2022,6 +2024,66 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
           <div class="calc-result" id="dev-full-result"></div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ZADACI S KARTOM -->
+  <div class="section" id="zadaci-karta">
+    <h3>Zadaci s kartom (praktični dio)</h3>
+    <p>Na ispitu se na pomorskoj karti (npr. Murtersko more, mjerilo 1:100 000) rješavaju praktični zadaci. Slijede metode korak-po-korak s primjerima.</p>
+
+    <div class="info-box warn">
+      <div class="info-box-title">⚠ Zlatno pravilo mjerenja</div>
+      Udaljenost se UVIJEK mjeri na bočnoj (uspravnoj) ljestvici geografske <strong>širine</strong>, gdje je 1′ = 1 Nm. Nikad na ljestvici geografske duljine!
+    </div>
+
+    <div class="card">
+      <div class="card-title">1. Očitavanje geografske pozicije (φ, λ)</div>
+      <ul>
+        <li><strong>Geografska širina (φ)</strong> — očita se na <strong>lijevom/desnom rubu</strong> karte (° i ′); na Jadranu je N (sjeverna).</li>
+        <li><strong>Geografska duljina (λ)</strong> — očita se na <strong>gornjem/donjem rubu</strong> karte (° i ′); na Jadranu je E (istočna).</li>
+        <li>Pozicija se piše npr. φ = 43°50,0′ N, λ = 015°40,0′ E.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. Mjerenje udaljenosti (Nm)</div>
+      <ul>
+        <li>Šestarom „uzmi" razmak između točaka A i B.</li>
+        <li>Prenesi taj razmak na <strong>bočnu ljestvicu širine</strong>, na približno istoj visini (širini) gdje je zadatak.</li>
+        <li>Broj minuta (′) koji razmak obuhvati = broj nautičkih milja (1′ = 1 Nm).</li>
+      </ul>
+      <p class="diagram-caption">Primjer: razmak A–B pokriva 8′ na ljestvici širine → udaljenost = 8 Nm.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3. Kurs pravi (Kp) i pretvaranje u kompasni (Kk)</div>
+      <ul>
+        <li>Postavi rub nautičkog trokuta na crtu A→B.</li>
+        <li>Paralelno prenesi trokut do središta ruže vjetrova i očitaj <strong>Kp</strong> u stupnjevima.</li>
+        <li>Pretvori u kurs kompasa: <strong>Kk = Kp − (±Var) − (±Dev)</strong>.</li>
+      </ul>
+      <p><strong>Primjer:</strong> Kp = 60°, Var = +2°, Dev = +4° → Kk = 60 − 2 − 4 = <strong>54°</strong>.</p>
+      <p style="font-size:.85rem;color:var(--gray)">Za obrnuti smjer: Kp = Kk + (±Var) + (±Dev). Provjeri i sekciju „Kalkulator kurseva".</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">4. Brzina, udaljenost i vrijeme</div>
+      <p>Osnovna formula: <strong>s = v × t</strong> (put = brzina × vrijeme); brzina je u čvorovima (Nm/h).</p>
+      <ul>
+        <li>Vrijeme: <strong>t = s / v</strong> &nbsp;·&nbsp; Udaljenost: <strong>s = v × t</strong> &nbsp;·&nbsp; Brzina: <strong>v = s / t</strong></li>
+      </ul>
+      <p><strong>Primjer:</strong> plovilo plovi 6 čv i prijeđe 18 Nm → t = 18 / 6 = <strong>3 sata</strong>. Ako je krenuo u 10:00, dolazak (ETA) je u <strong>13:00</strong>.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">5. Pozicija metodom dva azimuta</div>
+      <ul>
+        <li>Izmjeri <strong>azimut (pravi)</strong> na dva prepoznatljiva objekta na karti (npr. svjetionik i rt).</li>
+        <li>Ucrtaj obje linije azimuta na kartu.</li>
+        <li><strong>Sjecište</strong> dviju linija je tvoja pozicija.</li>
+      </ul>
+      <p style="font-size:.85rem;color:var(--gray)">Što je kut između dvaju azimuta bliži 90°, to je pozicija točnija.</p>
     </div>
   </div>
 
@@ -3703,6 +3765,18 @@ ul.check-list li::before { content: '✓ '; color: var(--green); font-weight: 70
 <!-- ═══════════════════════════════════════════ -->
 <!-- SIMULACIJA ISPITA -->
 <!-- ═══════════════════════════════════════════ -->
+<div class="chapter" id="natuknice-sunnyway">
+  <div class="chapter-header">
+    <div class="chapter-num">★</div>
+    <h2>Ispitne natuknice (Sunny Way)</h2>
+  </div>
+  <p>Pitanja složena točno prema natuknicama koje dijeli škola <strong>Sunny Way</strong> — teme koje se najčešće traže na ispitu: čitanje karte (dubine, dno, kabeli), sidrenje, ronilačke bove, vjetrovi, pravila prednosti, dnevni/noćni znakovi, dokumenti i udaljenosti, tipovi motora te radiotelefonija. Ista pitanja ulaze i u simulaciju ispita.</p>
+  <div class="quiz" id="kviz-sunnyway">
+    <div class="quiz-title">📝 Kviz — Ispitne natuknice (Sunny Way)</div>
+    <div class="quiz-score"></div>
+  </div>
+</div>
+
 <div class="chapter" id="simulacija-ispita">
   <div class="chapter-header">
     <div class="chapter-num">★</div>
@@ -3928,6 +4002,152 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     const score = quiz.querySelector('.quiz-score');
     EXTRA[id].forEach(it => quiz.insertBefore(build(it), score));
   });
+})();
+
+// ── DODATNA PITANJA 2 (navigacijski zadaci + propisi/COLREG) ──
+(function(){
+  const EXTRA = {
+    'kviz-navigacija': [
+      { q: 'Plovilo plovi brzinom 6 čvorova i prevali 18 Nm. Koliko je vremena plovilo?', o: ['2 sata','3 sata','4 sata','6 sati'], c: 1, e: 't = s / v = 18 / 6 = 3 sata.' },
+      { q: 'Plovilo plovi brzinom 8 čvorova tijekom 2,5 sata. Koliku udaljenost prijeđe?', o: ['16 Nm','20 Nm','24 Nm','10 Nm'], c: 1, e: 's = v × t = 8 × 2,5 = 20 Nm.' },
+      { q: 'Koliko vremena treba da se pri brzini 12 čvorova prijeđe 24 Nm?', o: ['1 sat','2 sata','3 sata','4 sata'], c: 1, e: 't = s / v = 24 / 12 = 2 sata.' },
+      { q: 'Plovilo plovi 10 čvorova. Koliku udaljenost prijeđe za 30 minuta?', o: ['5 Nm','10 Nm','15 Nm','20 Nm'], c: 0, e: '30 min = 0,5 h; s = 10 × 0,5 = 5 Nm.' },
+      { q: 'Udaljenost se na pomorskoj karti mjeri na ljestvici:', o: ['geografske duljine (gornji/donji rub)','geografske širine (bočni rub)','mjerila u kutu karte','ruže vjetrova'], c: 1, e: 'Udaljenost se mjeri na bočnoj ljestvici geografske širine (1′ = 1 Nm), nikad na duljini.' },
+      { q: 'Geografska širina (φ) očitava se na:', o: ['gornjem i donjem rubu karte','lijevom i desnom rubu karte','sredini karte','ruži vjetrova'], c: 1, e: 'Širina se očitava na bočnim (lijevo/desno) rubovima, duljina na gornjem/donjem rubu.' },
+      { q: 'Kp = 60°, Var = +2°, Dev = +4°. Koliki je kurs kompasa (Kk)?', o: ['54°','66°','62°','58°'], c: 0, e: 'Kk = Kp − (±Var) − (±Dev) = 60 − 2 − 4 = 54°.' },
+      { q: 'Kk = 220°, Var = +3°, Dev = −1°. Koliki je kurs pravi (Kp)?', o: ['218°','222°','224°','216°'], c: 1, e: 'Kp = Kk + (±Var) + (±Dev) = 220 + 3 + (−1) = 222°.' },
+      { q: 'Pozicija metodom dva azimuta određuje se:', o: ['mjerenjem dubine','sjecištem dvaju izmjerenih azimuta na objekte','samo GPS-om','pomoću ruže vjetrova'], c: 1, e: 'Ucrtaju se dva izmjerena azimuta na prepoznatljive objekte; njihovo sjecište je pozicija.' },
+      { q: 'Pramčani kut mjeri se u odnosu na:', o: ['sjever (meridijan)','uzdužnicu (pramac) plovila','obalu','ružu vjetrova'], c: 1, e: 'Pramčani kut je kut između uzdužnice plovila (pramca) i smjera na objekt; mjeri se goniometrom.' }
+    ],
+    'kviz-colregs': [
+      { q: 'Sigurnosna brzina je brzina pri kojoj plovilo može:', o: ['najbrže stići','pravovremeno se zaustaviti i izbjeći sudar','trošiti najmanje goriva','glisirati'], c: 1, e: 'Sigurnosna brzina omogućuje pravovremenu i djelotvornu radnju za izbjegavanje sudara (čl. 6).' },
+      { q: 'U uskom kanalu ili tjesnacu plovilo se drži:', o: ['lijeve strane','desne strane','sredine','bilo koje strane'], c: 1, e: 'U tjesnacu/kanalu plovi se koliko je moguće uz desni rub (čl. 9).' },
+      { q: 'Smatra se da plovilo pretječe drugo ako mu se približava iz smjera:', o: ['ispred pramca','većeg od 22,5° iza subočice (vidi mu samo krmeno svjetlo)','s desnog boka','bilo kojeg'], c: 1, e: 'Pretjecanje: prilazak iz smjera > 22,5° iza subočice; noću bi se vidjelo samo krmeno svjetlo. Pretjecatelj se uklanja.' },
+      { q: 'Dva jedrenjaka imaju vjetar s iste strane — put ustupa onaj u:', o: ['zavjetrini','privjetrini','sredini','nikako'], c: 1, e: 'Ista strana vjetra: plovilo u privjetrini uklanja se onome u zavjetrini (čl. 12).' },
+      { q: 'Dva jedrenjaka imaju vjetar s različitih strana — put ustupa onaj koji ima vjetar:', o: ['s desne strane','s lijeve strane','s krme','s pramca'], c: 1, e: 'Različite strane: uklanja se onaj koji ima vjetar s lijeve strane (čl. 12).' },
+      { q: 'Svaka radnja za izbjegavanje sudara mora biti:', o: ['spora i oprezna','pravovremena, odlučna i jasno uočljiva','iznenadna','u zadnji čas'], c: 1, e: 'Radnja mora biti pravovremena, odlučna i izvršena tako da je drugi jasno uoči.' },
+      { q: 'Plovilo kraće od 12 m u magli mora:', o: ['ne davati signale','davati neki djelotvoran zvučni signal svake 2 minute','sidriti se','ubrzati'], c: 1, e: 'Plovilo <12 m nije dužno davati propisane signale, ali mora davati neki djelotvoran zvučni signal svake 2 minute.' },
+      { q: 'Pomorsku nezgodu treba prijaviti Lučkoj kapetaniji u roku od:', o: ['1 sat','12 sati','24 sata','tjedan dana'], c: 2, e: 'Svaku nezgodu plovila treba prijaviti Lučkoj kapetaniji u roku od 24 sata.' },
+      { q: 'Glisiranje je u pravilu dozvoljeno na udaljenosti od obale većoj od:', o: ['50 m','150 m','200 m','300 m'], c: 3, e: 'Glisiranje je dozvoljeno dalje od 300 m od obale; u lukama, kanalima i tjesnacima nije dozvoljeno.' },
+      { q: 'Za spašavanje ljudskog života na moru nagrada:', o: ['uvijek pripada','ne pripada','dvostruka je','ovisi o dubini'], c: 1, e: 'Za spašavanje ljudskog života nagrada ne pripada; za spašavanje plovila/stvari može pripasti.' },
+      { q: 'Za štetu nastalu sudarom odgovorno je:', o: ['uvijek veće plovilo','plovilo čijom je krivnjom šteta nastala','uvijek manje plovilo','nitko'], c: 1, e: 'Za štetu odgovara plovilo čijom je krivnjom šteta učinjena; kod obostrane krivnje razmjerno.' }
+    ],
+    'kviz-mornarski': [
+      { q: 'Ako plovilo nema pomorski radiouređaj, u slučaju nužde poziva se broj:', o: ['92','192','195','9-1-1'], c: 2, e: 'Broj 195 — Nacionalna središnjica za traganje i spašavanje; može i 112.' },
+      { q: 'Dok plovi, voditelj brodice mora imati sa sobom:', o: ['samo osobnu iskaznicu','dozvolu za upravljanje (i za plovilo, te za radiopostaju ako je ima)','samo dozvolu za radio','ništa'], c: 1, e: 'Uz sebe: dozvolu za upravljanje, dokument o sposobnosti plovila i dozvolu za rad radiopostaje (ako je ima).' },
+      { q: 'Brodicom kraćom od 12 m u pravilu nije dozvoljeno ploviti bliže obali od:', o: ['50 m','100 m','200 m','300 m'], c: 0, e: 'Prema priručniku, s plovilom <12 m nije dozvoljeno ploviti u zoni 50 m od obale (uz kupališta i sl.).' },
+      { q: 'Onečišćenje mora voditelj je dužan:', o: ['zanemariti','prijaviti Lučkoj kapetaniji','prijaviti tek u luci','sam očistiti'], c: 1, e: 'Svako onečišćenje mora treba prijaviti Lučkoj kapetaniji.' }
+    ]
+  };
+
+  function build(it){
+    const q = document.createElement('div');
+    q.className = 'quiz-q';
+    q.dataset.correct = String(it.c);
+    const p = document.createElement('p'); p.textContent = it.q; q.appendChild(p);
+    it.o.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option'; b.dataset.idx = String(i); b.textContent = t;
+      q.appendChild(b);
+    });
+    const e = document.createElement('div'); e.className = 'quiz-explanation'; e.textContent = it.e || ''; q.appendChild(e);
+    return q;
+  }
+
+  Object.keys(EXTRA).forEach(id => {
+    const quiz = document.getElementById(id);
+    if (!quiz) return;
+    const score = quiz.querySelector('.quiz-score');
+    EXTRA[id].forEach(it => quiz.insertBefore(build(it), score));
+  });
+})();
+
+// ── DODATNA PITANJA 3 (natuknice škole Sunny Way — karta, propisi, radio, motori) ──
+(function(){
+  const EXTRA = {
+    'kviz-navigacija': [
+      { q: 'More obojeno tamno plavom bojom na pomorskoj karti označava dubine:', o: ['do 2 m','do 10 m','do 20 m','preko 20 m'], c: 1, e: 'Tamno plavo = do 10 m, svijetlo plavo = do 20 m, bijelo = preko 20 m.' },
+      { q: 'Bijela boja mora na pomorskoj karti označava dubine:', o: ['do 5 m','do 10 m','do 20 m','preko 20 m'], c: 3, e: 'Bijelo = dublje more (preko 20 m); plići dijelovi su plavi (tamnije = pliće).' },
+      { q: 'Kratica „M" za vrstu dna na pomorskoj karti označava:', o: ['Mulj (blato)','More','Kamen','Mrežu'], c: 0, e: 'M-Mulj, P-Pijesak, ŠK-školjke, Kor-koralj, K-kamen.' },
+      { q: 'Kratica „P" za vrstu dna na karti označava:', o: ['Plićak','Pijesak','Prolaz','Plutaču'], c: 1, e: 'P-Pijesak. Pijesak i mulj najbolje drže sidro.' },
+      { q: 'Zašto je oznaka vrste dna na karti važna?', o: ['zbog boje mora','zbog odabira mjesta za sidrenje','zbog mjerila karte','zbog plime i oseke'], c: 1, e: 'Vrsta dna određuje koliko dobro sidro drži — po njoj se bira mjesto sidrenja.' },
+      { q: 'Koje dno najbolje drži sidro?', o: ['kamen i koralj','mulj (blato) i pijesak','školjke','strme stijene'], c: 1, e: 'Mulj i pijesak najbolje drže sidro; kamen, koralj i školjke drže slabo.' },
+      { q: 'Koliko se sidrenog konopa/lanca ispušta pri sidrenju?', o: ['1 do 2 dubine mora','3 do 5 dubina mora','10 dubina mora','uvijek 50 m'], c: 1, e: 'Ispušta se 3 do 5 puta dubina mora na kojoj se sidri.' },
+      { q: 'Dubina mora je 20 m. Koliko sidrenog konopa/lanca treba ispustiti?', o: ['20-40 m','60-100 m','100-200 m','oko 20 m'], c: 1, e: '3 do 5 × 20 m = 60 do 100 m.' },
+      { q: 'U blizini oznake podmorskog kabela ili cjevovoda na karti:', o: ['dopušteno je sidrenje','zabranjeno je sidrenje','obavezno se sidri','smije se samo ronjenje'], c: 1, e: 'Uz kabele i cjevovode na dnu sidrenje je zabranjeno (opasnost od oštećenja).' },
+      { q: 'Koliko se najmanje treba držati podalje od ronilačke plutače (bove)?', o: ['10 m','25 m','50 m','200 m'], c: 2, e: 'Preporuka: ploviti najmanje 50 m od ronilačke bove.' },
+      { q: 'Signalne boje ronilačke plutače (bove) su:', o: ['plava ili bijela','crvena, narančasta ili žuta','zelena ili crna','samo crvena'], c: 1, e: 'Ronilačka bova je crvena, narančasta ili žuta; promjer joj je najmanje 30 cm.' },
+      { q: 'Kako se naziva nulta paralela (0° geografske širine)?', o: ['ekvator','početni meridijan','obratnica','sjeverni pol'], c: 0, e: 'Nulta paralela = ekvator; nulti meridijan prolazi kroz Greenwich.' },
+      { q: 'Kroz koje mjesto prolazi nulti (početni) meridijan?', o: ['Pariz','Greenwich (London)','Rim','Rijeka'], c: 1, e: 'Nulti meridijan (0° geografske duljine) prolazi kroz Greenwich kraj Londona.' },
+      { q: 'Na Jadranu je geografska pozicija uvijek:', o: ['južna širina i istočna duljina','sjeverna širina (N) i istočna duljina (E)','sjeverna širina i zapadna duljina','južna širina i zapadna duljina'], c: 1, e: 'Jadran je na sjevernoj (N) geografskoj širini i istočnoj (E) geografskoj duljini.' }
+    ],
+    'kviz-meteorologija': [
+      { q: 'Iz kojeg smjera puše bura?', o: ['SE','NE','NW','SW'], c: 1, e: 'Bura puše iz NE (sjeveroistoka); hladan je, mahovit i nagao vjetar.' },
+      { q: 'Iz kojeg smjera puše maestral?', o: ['N','NE','NW','SE'], c: 2, e: 'Maestral (zmorac) puše iz NW; ljetni dnevni vjetar lijepog vremena.' },
+      { q: 'Iz kojeg smjera puše tramontana?', o: ['N','S','E','W'], c: 0, e: 'Tramontana puše iz smjera N (sjever).' },
+      { q: 'Zašto se bura smatra opasnijom od juga?', o: ['jer je toplija','jer dolazi naglo (iznenada), dok jugu treba nekoliko dana da ojača','jer donosi kišu','jer traje tjednima'], c: 1, e: 'Bura udara naglo i na mahove; jugo se pojačava postupno kroz nekoliko dana pa se lakše predvidi.' },
+      { q: 'Što voditelj brodice obavezno provjerava prije isplovljenja?', o: ['dubinu mora','vremensku prognozu','boju karte','brzinu motora'], c: 1, e: 'Prije isplovljenja obavezno se provjerava vremenska prognoza.' }
+    ],
+    'kviz-colregs': [
+      { q: 'Motorni brod susreće jedrilicu koja plovi na jedra — prednost ima:', o: ['motorni brod','jedrilica','veći brod','brod s desne strane'], c: 1, e: 'Brod na mehanički pogon ustupa put jedrilici (dok ova plovi na jedra).' },
+      { q: 'Jedrilica i ribarski brod s mrežom u moru — prednost ima:', o: ['jedrilica','ribarski brod (koji lovi)','brod s lijeve strane','onaj koji je brži'], c: 1, e: 'Jedrilica ustupa put ribarskom brodu koji lovi (s mrežom ili priborom u moru).' },
+      { q: 'Na ulazu u luku prednost ima brod koji:', o: ['ulazi u luku','izlazi iz luke','je veći','prvi zatrubi'], c: 1, e: 'Brod koji izlazi iz luke ima prednost pred brodom koji ulazi.' },
+      { q: 'Dvije crne kugle, jedna iznad druge (danju), označavaju brod:', o: ['usidren','nasukan','nesposoban za manevriranje','koji lovi ribu'], c: 2, e: 'Dvije crne kugle = brod nesposoban za manevriranje (N.U.C.); noću 2 crvena kružna svjetla.' },
+      { q: 'Usidreni brod danju ističe:', o: ['jednu crnu kuglu (na pramcu)','crni cilindar','dva crna čunja','crveni valjak'], c: 0, e: 'Usidreni brod danju ističe crnu kuglu na pramcu.' },
+      { q: 'Usidreni brod kraći od 50 m noću pokazuje:', o: ['jedno bijelo kružno svjetlo','crveno svjetlo','dva bijela svjetla','zeleno svjetlo'], c: 0, e: 'Usidren do 50 m: jedno bijelo kružno svjetlo. Preko 50 m: dva bijela (pramac više, krma niže).' },
+      { q: 'Brod na mehanički pogon duži od 50 m nosi:', o: ['jedno jarbolno (bijelo) svjetlo','dva jarbolna (bijela) svjetla — prednje niže, stražnje više','samo bočna svjetla','crveno jarbolno svjetlo'], c: 1, e: 'Brod ≥50 m nosi dva bijela jarbolna svjetla (stražnje više); do 50 m dovoljno je jedno.' }
+    ],
+    'kviz-mornarski': [
+      { q: 'Polica osiguranja od odgovornosti za štetu trećim osobama obavezna je za brodicu ako je snaga motora:', o: ['veća od 5 kW','veća od 10 kW','veća od 15 kW','svaka brodica'], c: 2, e: 'Osiguranje od odgovornosti prema trećima obavezno je ako je snaga porivnog stroja veća od 15 kW.' },
+      { q: 'Koji se od navedenih dokumenata mora nalaziti na brodici?', o: ['samo osobna iskaznica','dozvola za upravljanje, plovidbena dozvola i (ako je motor >15 kW) polica osiguranja','samo dozvola za upravljanje','vozačka dozvola'], c: 1, e: 'Na brodici: osobni dokument, dozvola za upravljanje brodicom, plovidbena dozvola te polica osiguranja ako je motor >15 kW.' },
+      { q: 'Brodicom se smije ploviti najbliže koliko od uređene plaže?', o: ['50 m','100 m','150 m','300 m'], c: 2, e: 'Plovidba brodicom: najmanje 150 m od plaže i najmanje 50 m od plutajuće brane.' },
+      { q: 'Najmanja udaljenost plovidbe brodicom od plutajuće brane (koja ograđuje kupalište) je:', o: ['10 m','50 m','150 m','300 m'], c: 1, e: 'Od plutajuće brane najmanje 50 m; od plaže najmanje 150 m.' },
+      { q: 'Ako nema plutajuće brane, kupačima je dozvoljeno plivati najviše:', o: ['50 m od obale','100 m od obale','150 m od obale','bez ograničenja'], c: 1, e: 'Plivanje je dozvoljeno do brane, a ako je nema — najviše 100 m od obale.' }
+    ],
+    'kviz-motoristika': [
+      { q: 'Svjećice za paljenje smjese ima:', o: ['dizelski motor','benzinski motor','i benzinski i dizelski','električni motor'], c: 1, e: 'Svjećice ima samo benzinski (Otto) motor; dizel pali gorivo kompresijom.' },
+      { q: 'Dizelski motor pali gorivo:', o: ['svjećicom','iskrom','kompresijom (visokim tlakom i temperaturom)','grijačem cijelo vrijeme'], c: 2, e: 'Dizel nema svjećice — smjesa se samozapali zbog visoke kompresije.' },
+      { q: 'Prema taktu rada, brodski motori mogu biti:', o: ['samo 4-taktni','2-taktni ili 4-taktni','samo 2-taktni','1-taktni'], c: 1, e: 'Motori su 2-taktni ili 4-taktni; po gorivu benzinski ili dizel (te plinski i električni).' }
+    ],
+    'kviz-radio': [
+      { q: 'U slučaju pomorske nezgode poziva se:', o: ['tel. 112 ili VHF kanal 10','tel. 195 ili VHF kanal 16','tel. 192 ili VHF kanal 6','samo mobitel'], c: 1, e: 'U pomorskoj nezgodi: tel. 195 (MRCC Rijeka) ili VHF kanal 16.' },
+      { q: 'Telefonski broj MRCC Rijeka (traganje i spašavanje na moru) je:', o: ['112','192','195','9155'], c: 2, e: 'MRCC Rijeka — tel. 195.' },
+      { q: 'Glavne hrvatske obalne radio postaje su:', o: ['Zagreb-, Osijek-, Zadar-radio','Rijeka-, Split-, Dubrovnik-radio','Pula-, Zadar-, Ploče-radio','Rijeka-, Zagreb-, Split-radio'], c: 1, e: 'Hrvatske obalne radio postaje: Rijeka Radio, Split Radio i Dubrovnik Radio.' },
+      { q: 'Funkcija „dual watch" na VHF uređaju omogućava:', o: ['pojačavanje signala','istovremeno praćenje kanala 16 i još jednog radnog kanala','snimanje razgovora','biranje broja 195'], c: 1, e: 'Dual watch = uz kanal 16 istodobno se prati i jedan radni kanal.' },
+      { q: 'Kod simplex veze u istom trenutku moguće je:', o: ['samo slušati ili samo govoriti (naizmjenično)','istovremeno slušati i govoriti','samo primati poruke','samo slati poruke'], c: 0, e: 'Simplex: naizmjenično — ili slušanje ili govor. Duplex: oboje istovremeno.' },
+      { q: 'Kod duplex veze moguće je:', o: ['samo slušati','istovremeno slušati i govoriti','samo govoriti','samo slati tekst'], c: 1, e: 'Duplex omogućuje istovremeno slušanje i govor (kao telefon).' },
+      { q: 'Poziv MAYDAY šalje se kada:', o: ['je potrebna informacija o vremenu','prijeti neposredna smrtna opasnost (pogibelj) osobi ili plovilu','se testira uređaj','se najavljuje dolazak u luku'], c: 1, e: 'MAYDAY = pogibelj: neposredna i ozbiljna opasnost, potrebna je hitna pomoć.' },
+      { q: 'Poziv PAN PAN označava:', o: ['pogibelj (opasnost po život)','hitnost — ugrožena sigurnost, ali nema neposredne smrtne opasnosti','sigurnosnu (navigacijsku/meteo) obavijest','redovnu komunikaciju'], c: 1, e: 'PAN PAN = žurnost; sigurnost plovila ili osobe je ugrožena, ali bez neposredne smrtne opasnosti.' },
+      { q: 'Poziv SECURITE najavljuje:', o: ['smrtnu opasnost','hitnu medicinsku pomoć','sigurnosnu obavijest (npr. navigacijsko ili meteorološko upozorenje)','kraj plovidbe'], c: 2, e: 'SECURITE = sigurnosna poruka: navigacijska ili meteorološka upozorenja.' },
+      { q: 'MAYDAY RELAY je poziv koji:', o: ['šalje sam brod u pogibelji','prenosi (u ime drugoga) tuđi poziv za pomoć','najavljuje vrijeme','testira radio'], c: 1, e: 'MAYDAY RELAY šalje postaja/brod koji prenosi poziv u pogibelji drugog plovila koje ga samo ne može odaslati.' },
+      { q: 'U fonetskoj (radio) abecedi slovo „A" izgovara se:', o: ['Alfa','America','Anna','Adam'], c: 0, e: 'A = Alfa, B = Bravo, C = Charlie, R = Romeo…' },
+      { q: 'Riječ „PULA" po fonetskoj abecedi sriče se:', o: ['Papa – Uniform – Lima – Alfa','Peter – Uran – London – Ana','Papa – Ura – Lav – Alfa','Pariz – Uho – Lima – Alfa'], c: 0, e: 'P=Papa, U=Uniform, L=Lima, A=Alfa.' }
+    ]
+  };
+
+  function build(it){
+    const q = document.createElement('div');
+    q.className = 'quiz-q';
+    q.dataset.correct = String(it.c);
+    const p = document.createElement('p'); p.textContent = it.q; q.appendChild(p);
+    it.o.forEach((t, i) => {
+      const b = document.createElement('button');
+      b.className = 'quiz-option'; b.dataset.idx = String(i); b.textContent = t;
+      q.appendChild(b);
+    });
+    const e = document.createElement('div'); e.className = 'quiz-explanation'; e.textContent = it.e || ''; q.appendChild(e);
+    return q;
+  }
+
+  // Sva pitanja s natuknica škole idu u poseban kviz „kviz-sunnyway" (ne u kvizove po poglavljima),
+  // kako se ne bi duplicirala u simulaciji ispita. Redoslijed se ionako miješa u kviz-engineu.
+  const target = document.getElementById('kviz-sunnyway');
+  if (target) {
+    const score = target.querySelector('.quiz-score');
+    Object.keys(EXTRA).forEach(id => {
+      EXTRA[id].forEach(it => target.insertBefore(build(it), score));
+    });
+  }
 })();
 
 // ── QUIZ ENGINE (nasumičan redoslijed + opcije, pamćenje, ponovi netočne) ──
@@ -4408,7 +4628,7 @@ document.querySelectorAll('.knot-stepper').forEach(stepper => {
   const app = document.getElementById('exam-app');
   if (!app) return;
   const PASS_PCT = 80, SEC_PER_Q = 60;
-  const CH = { 'kviz-meteorologija':'Meteorologija','kviz-navigacija':'Navigacija','kviz-colregs':'Pravila plovidbe','kviz-radio':'Radiotelefonija','kviz-mornarski':'Mornarski radovi','kviz-motoristika':'Motoristika' };
+  const CH = { 'kviz-meteorologija':'Meteorologija','kviz-navigacija':'Navigacija','kviz-colregs':'Pravila plovidbe','kviz-radio':'Radiotelefonija','kviz-mornarski':'Mornarski radovi','kviz-motoristika':'Motoristika','kviz-sunnyway':'Natuknice (Sunny Way)' };
   const S_PRIMARY = 'padding:.55rem 1.1rem;border:none;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:600;cursor:pointer';
   const S_GHOST = 'padding:.55rem 1.1rem;border:1px solid var(--gray);border-radius:9px;background:transparent;color:var(--gray-light);cursor:pointer;font-weight:600';
   let st = null;
